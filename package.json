@@ -1,6 +1,6 @@
 {
   "name": "dsh-conversation-float",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "private": false,
   "type": "module",
   "main": "./index.js",
@@ -11,7 +11,7 @@
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
-  "description": "Turns the DSH conversation into a floating window that stays usable over plugin and automation pages: keep it on screen, minimise it to a left-sidebar taskbar row, or dock it into the right sidebar.",
+  "description": "Turns the DSH conversation into a floating window that stays usable over plugin and automation pages: keep it on screen, minimise it to a left-sidebar taskbar row, dock it into the right sidebar, or group several floats into shared two-column and four-cell splits.",
   "icon": "./icon.svg",
   "license": "MIT",
   "author": "gosutry",
@@ -34,6 +34,9 @@
     "chat",
     "floating-window",
     "docked-window",
+    "window-group",
+    "split-screen",
+    "tiling",
     "sidebar",
     "layout",
     "web-ui",

@@ -2,6 +2,8 @@
 
 Mueve la conversación actual a una ventana flotante dentro de DSH.
 
+[English](../README.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · [Русский](README.ru.md)
+
 ## Resumen
 
 El plugin mueve la conversación en sí a una ventana flotante dentro de DSH en lugar de dibujar una segunda copia, así que escribir, enviar y cambiar de vista se comportan igual que en la columna principal.
@@ -14,6 +16,7 @@ El plugin mueve la conversación en sí a una ventana flotante dentro de DSH en 
 - **Acople derecho**: la conversación se acopla como pestaña en la barra derecha y se guarda con el diseño de la barra derecha de esa sesión. Si la barra derecha está plegada, en la izquierda aparece una entrada de recuperación con el icono de la barra derecha; al pulsarla se vuelve a la sesión y se despliega la barra derecha.
 - **Varias ventanas**: una ventana por sesión; al pulsarla pasa al frente. La ventana de una sesión que no es la actual muestra un registro de solo lectura; al pasar al frente ofrece «Cambiar a esta conversación».
 - **Ocultar la interfaz**: mientras existe una ventana, el botón de la cabecera de la conversación alterna «Ocultar DSH» y «Mostrar DSH» y oculta la interfaz de DSH fuera de la ventana flotante; Esc la recupera. Si se guarda la última ventana con la interfaz oculta, esta vuelve y ambas barras laterales se pliegan.
+- **Agrupación de ventanas**: el botón de cuadrícula de cuatro paneles entre minimizar y cerrar abre un selector de celdas con dos columnas o cuatro celdas (arriba izquierda/derecha, abajo izquierda/derecha). Al elegir una celda, la ventana actual se ajusta a ella; mientras no se mueva ni se redimensione, conserva la celda. Los bordes compartidos se arrastran: el divisor de columnas y, en cuatro celdas, también el de filas. Las celdas ocupadas o parcialmente ocupadas quedan bloqueadas; dos ventanas en una columna bloquean toda esa columna. Al arrastrar solo se mueve una línea de vista previa y los tamaños se aplican al soltar, para no recomponer la conversación en cada fotograma; al salir la última ventana agrupada, los divisores vuelven al centro para que el siguiente grupo empiece alineado.
 - **Menú lateral**: la barra izquierda ofrece «Guardar la conversación aquí», la derecha «Mover la conversación aquí»; la entrada se oculta cuando la conversación ya está allí.
 - **Idiomas de la interfaz**: chino, inglés, alemán, español, francés, japonés, portugués y ruso.
 
@@ -24,6 +27,8 @@ El plugin mueve la conversación en sí a una ventana flotante dentro de DSH en 
 | Abrir la ventana | icono de ventana en la cabecera de la conversación | crea una ventana si no hay ninguna; recupera una ventana guardada; alterna la ocultación si la ventana está en pantalla |
 | Mover | arrastrar la barra de título | la ventana se mueve y se mantiene dentro del área visible |
 | Redimensionar | arrastrar la esquina inferior derecha | cambia ancho y alto |
+| Agrupar | botón de cuadrícula de cuatro paneles en la barra de título | abre el selector de dos columnas o cuatro celdas; al pasar el ratón se abre, al hacer clic se fija |
+| Borde compartido | arrastrar la línea entre celdas ocupadas | un lado se encoge, el vecino crece |
 | Guardar | «—» en la barra de título | oculta la ventana; la barra de tareas izquierda conserva su fila |
 | Cerrar | «✕» en la barra de título | cierra la pestaña; la conversación vuelve a la columna principal |
 | Cambiar de sitio | mantener la barra de título ~1,2 s y arrastrar | izquierda: guardar; centro: volver; derecha: acoplar |

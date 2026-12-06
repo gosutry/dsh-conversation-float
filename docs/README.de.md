@@ -2,6 +2,8 @@
 
 Die aktuelle Konversation in ein schwebendes Fenster innerhalb von DSH holen.
 
+[English](../README.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · [Русский](README.ru.md)
+
 ## Überblick
 
 Das Plugin verschiebt die Konversation selbst in ein schwebendes Fenster innerhalb von DSH, statt eine zweite Kopie zu zeichnen. Tippen, Senden und Ansichtswechsel verhalten sich daher genau wie in der mittleren Spalte.
@@ -14,6 +16,7 @@ Das Plugin verschiebt die Konversation selbst in ein schwebendes Fenster innerha
 - **Rechtes Dock**: die Konversation dockt als Tab in der rechten Seitenleiste an und wird mit dem Seitenleisten-Layout dieser Sitzung gespeichert. Ist die rechte Leiste eingeklappt, erscheint links ein Wiederherstellungseintrag mit dem Symbol der rechten Leiste; ein Klick wechselt zur Sitzung und klappt die rechte Leiste auf.
 - **Mehrere Fenster**: ein Fenster pro Sitzung, ein Klick holt es nach vorn. Das Fenster einer nicht aktuellen Sitzung zeigt eine schreibgeschützte Aufzeichnung; nach vorn geholt bietet es „Zu dieser Konversation wechseln".
 - **Oberfläche ausblenden**: solange ein Fenster existiert, schaltet die Schaltfläche in der Konversationskopfzeile zwischen „DSH ausblenden" und „DSH anzeigen" um und blendet die DSH-Oberfläche außerhalb des schwebenden Fensters aus; Esc holt sie zurück. Wird bei ausgeblendeter Oberfläche das letzte Fenster verstaut, kehrt die Oberfläche zurück und beide Seitenleisten werden eingeklappt.
+- **Fenstergruppe**: Die Vier-Felder-Schaltfläche zwischen Minimieren und Schließen öffnet eine Feldauswahl mit zwei Spalten oder vier Feldern (oben links/rechts, unten links/rechts). Ein Klick setzt das aktuelle Fenster in das Feld; solange es nicht verschoben oder in der Größe geändert wird, bleibt es dort. Gemeinsame Kanten lassen sich ziehen: die Spaltentrennung und im Vier-Feld-Layout auch die Zeilentrennung. Bereits belegte oder teilweise belegte Felder bleiben gesperrt; zwei Fenster in einer Spalte sperren das ganze Spaltenfeld. Beim Ziehen bewegt sich nur eine Vorschau-Linie, die neuen Größen werden beim Loslassen angewendet, damit die Konversation nicht in jedem Frame neu umbrochen wird; nach dem letzten gruppierten Fenster kehren die Trennungen zur Mitte zurück, sodass die nächste Gruppe ausgerichtet startet.
 - **Seitenleistenmenü**: links „Konversation hierher legen", rechts „Konversation hierher verschieben"; ist die Konversation bereits dort, wird der Eintrag ausgeblendet.
 - **Oberflächensprachen**: Chinesisch, Englisch, Deutsch, Spanisch, Französisch, Japanisch, Portugiesisch, Russisch.
 
@@ -24,6 +27,8 @@ Das Plugin verschiebt die Konversation selbst in ein schwebendes Fenster innerha
 | Fenster öffnen | Fenstersymbol in der Konversationskopfzeile | legt ein Fenster an, wenn keines existiert; holt ein verstautes Fenster zurück; schaltet das Ausblenden um, wenn das Fenster auf dem Bildschirm ist |
 | Verschieben | Titelleiste ziehen | das Fenster bewegt sich und bleibt immer im sichtbaren Bereich |
 | Größe ändern | rechte untere Ecke ziehen | ändert Breite und Höhe |
+| Gruppieren | Vier-Felder-Schaltfläche in der Titelleiste | öffnet die Auswahl für zwei Spalten oder vier Felder; Hover öffnet, Klick heftet |
+| Gemeinsame Kante | die Linie zwischen belegten Feldern ziehen | eine Seite schrumpft, die Nachbarseite wächst |
 | Verstauen | „—" in der Titelleiste | blendet das Fenster aus; die linke Taskleiste behält ihre Zeile |
 | Schließen | „✕" in der Titelleiste | schließt den Tab; die Konversation kehrt in die mittlere Spalte zurück |
 | Platz wechseln | Titelleiste etwa 1,2 s halten, dann ziehen | links: verstauen; Mitte: zurück; rechts: andocken |

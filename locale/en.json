@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Conversation float",
-    "description": "Turns the Conversation view into a floating window inside DSH: drag it left to stow it in the left sidebar drawer, centre to return it to the middle column, right to dock it in the right sidebar."
+    "description": "Turns the Conversation view into a floating window inside DSH: drag it left to stow it, centre to return it, right to dock it, or group several floats into two-column and four-cell splits with shared draggable edges."
   }
 }

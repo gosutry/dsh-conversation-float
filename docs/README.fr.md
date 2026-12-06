@@ -2,6 +2,8 @@
 
 Place la conversation en cours dans une fenêtre flottante à l'intérieur de DSH.
 
+[English](../README.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · [Русский](README.ru.md)
+
 ## Aperçu
 
 Le plugin déplace la conversation elle-même dans une fenêtre flottante à l'intérieur de DSH au lieu d'en dessiner une seconde copie ; la saisie, l'envoi et le changement de vue se comportent donc exactement comme dans la colonne centrale.
@@ -14,6 +16,7 @@ Le plugin déplace la conversation elle-même dans une fenêtre flottante à l'i
 - **Ancrage à droite** : la conversation s'ancre comme onglet dans la barre droite et est enregistrée avec la disposition de barre droite de cette session. Si la barre droite est repliée, une entrée de rappel portant l'icône de la barre droite apparaît à gauche ; un clic revient à la session et déploie la barre droite.
 - **Fenêtres multiples** : une fenêtre par session ; un clic la met au premier plan. La fenêtre d'une session qui n'est pas la session courante affiche une transcription en lecture seule ; au premier plan, elle propose « Passer à cette conversation ».
 - **Masquer l'interface** : tant qu'une fenêtre existe, le bouton de l'en-tête de conversation bascule entre « Masquer DSH » et « Afficher DSH » et masque l'interface DSH hors de la fenêtre flottante ; Esc la rétablit. Si la dernière fenêtre est rangée alors que l'interface est masquée, celle-ci revient et les deux barres latérales se replient.
+- **Groupement de fenêtres** : le bouton grille à quatre panneaux entre réduire et fermer ouvre un sélecteur de cellules avec deux colonnes ou quatre cellules (haut gauche/droite, bas gauche/droite). Choisir une cellule y place la fenêtre courante ; tant qu'elle n'est ni déplacée ni redimensionnée, elle conserve la cellule. Les bords partagés se font glisser : la séparation des colonnes et, en quatre cellules, celle des lignes. Les cellules occupées ou partiellement occupées restent verrouillées ; deux fenêtres dans une colonne bloquent toute cette colonne. Pendant le glissement, seule une ligne d'aperçu bouge et les tailles s'appliquent au relâchement, pour ne pas remettre en page la conversation à chaque image ; quand la dernière fenêtre groupée part, les séparations reviennent au centre pour que le groupe suivant soit aligné.
 - **Menu latéral** : la barre gauche propose « Ranger la conversation ici », la droite « Déplacer la conversation ici » ; l'entrée est masquée lorsque la conversation est déjà à cet endroit.
 - **Langues de l'interface** : chinois, anglais, allemand, espagnol, français, japonais, portugais, russe.
 
@@ -24,6 +27,8 @@ Le plugin déplace la conversation elle-même dans une fenêtre flottante à l'i
 | Ouvrir la fenêtre | icône de fenêtre dans l'en-tête de conversation | crée une fenêtre s'il n'y en a pas ; rappelle une fenêtre rangée ; bascule le masquage si la fenêtre est à l'écran |
 | Déplacer | faire glisser la barre de titre | la fenêtre se déplace, toujours ramenée dans la zone visible |
 | Redimensionner | faire glisser le coin inférieur droit | change la largeur et la hauteur |
+| Grouper | bouton grille à quatre panneaux dans la barre de titre | ouvre le sélecteur deux colonnes / quatre cellules ; survol ouvre, clic épingle |
+| Bord partagé | faire glisser la ligne entre cellules occupées | un côté rétrécit, le voisin s'agrandit |
 | Ranger | « — » dans la barre de titre | masque la fenêtre ; la barre des tâches gauche garde sa ligne |
 | Fermer | « ✕ » dans la barre de titre | ferme l'onglet ; la conversation revient dans la colonne centrale |
 | Changer de place | maintenir la barre de titre ~1,2 s puis glisser | gauche : ranger ; centre : revenir ; droite : ancrer |

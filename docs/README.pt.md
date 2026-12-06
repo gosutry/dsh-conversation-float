@@ -2,6 +2,8 @@
 
 Move a conversa atual para uma janela flutuante dentro do DSH.
 
+[English](../README.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · [Русский](README.ru.md)
+
 ## Visão geral
 
 O plugin move a própria conversa para uma janela flutuante dentro do DSH, em vez de desenhar uma segunda cópia; por isso, digitar, enviar e trocar de vista se comportam exatamente como na coluna principal.
@@ -14,6 +16,7 @@ O plugin move a própria conversa para uma janela flutuante dentro do DSH, em ve
 - **Acoplamento à direita**: a conversa é acoplada como aba na barra direita e salva junto com o layout da barra direita dessa sessão. Se a barra direita estiver recolhida, uma entrada de recuperação com o ícone da barra direita aparece à esquerda; ao clicar, volta-se à sessão e expande-se a barra direita.
 - **Várias janelas**: uma janela por sessão; um clique a traz para frente. A janela de uma sessão que não é a atual mostra um registro somente leitura; ao vir para frente, oferece «Mudar para esta conversa».
 - **Ocultar a interface**: enquanto existir uma janela, o botão do cabeçalho da conversa alterna «Ocultar DSH» e «Mostrar DSH» e oculta a interface do DSH fora da janela flutuante; Esc a restaura. Se a última janela for guardada com a interface oculta, ela volta e as duas barras laterais são recolhidas.
+- **Agrupamento de janelas**: o botão de grade de quatro painéis entre minimizar e fechar abre um seletor de células com duas colunas ou quatro células (superior esquerda/direita, inferior esquerda/direita). Escolher uma célula encaixa a janela atual nela; enquanto não for movida nem redimensionada, ela mantém a célula. As bordas compartilhadas podem ser arrastadas: o divisor de colunas e, em quatro células, também o de linhas. Células ocupadas ou parcialmente ocupadas ficam bloqueadas; duas janelas numa coluna bloqueiam a coluna inteira. Ao arrastar, apenas uma linha de pré-visualização se move e os tamanhos são aplicados ao soltar, para não refazer o layout da conversa a cada quadro; quando a última janela agrupada sai, os divisores voltam ao centro para o próximo grupo começar alinhado.
 - **Menu lateral**: a barra esquerda oferece «Guardar a conversa aqui», a direita «Mover a conversa para aqui»; a entrada some quando a conversa já está ali.
 - **Idiomas da interface**: chinês, inglês, alemão, espanhol, francês, japonês, português e russo.
 
@@ -24,6 +27,8 @@ O plugin move a própria conversa para uma janela flutuante dentro do DSH, em ve
 | Abrir a janela | ícone de janela no cabeçalho da conversa | cria uma janela quando não há; traz de volta uma janela guardada; alterna a ocultação quando a janela está na tela |
 | Mover | arrastar a barra de título | a janela se move e sempre fica dentro da área visível |
 | Redimensionar | arrastar o canto inferior direito | altera largura e altura |
+| Agrupar | botão de grade de quatro painéis na barra de título | abre o seletor de duas colunas ou quatro células; passar o mouse abre, clicar fixa |
+| Borda compartilhada | arrastar a linha entre células ocupadas | um lado encolhe, o vizinho cresce |
 | Guardar | «—» na barra de título | oculta a janela; a barra de tarefas esquerda mantém a linha |
 | Fechar | «✕» na barra de título | fecha a aba; a conversa volta à coluna principal |
 | Trocar de lugar | segurar a barra de título ~1,2 s e arrastar | esquerda: guardar; centro: voltar; direita: acoplar |

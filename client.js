@@ -34,6 +34,20 @@
         "toMain": "将主对话",
         "switchTo": "切换到当前会话",
         "minimize": "收起浮窗",
+        "group": "浮窗分组",
+        "groupTitle": "浮窗分组",
+        "groupHint": "选一格放下当前浮窗；未被移动或缩放的浮窗会一直占着这一格，格子之间的边可以拖动。",
+        "groupHalves": "左右两格",
+        "groupQuad": "四格",
+        "groupLeft": "左格",
+        "groupRight": "右格",
+        "groupTL": "左上",
+        "groupTR": "右上",
+        "groupBL": "左下",
+        "groupBR": "右下",
+        "groupBlocked": "这一格已被另一个浮窗占用",
+        "groupRelease": "取消当前浮窗的分组",
+        "groupSwitchBlocked": "同一列有两个浮窗，先移开一个再切换布局",
         "close": "关闭浮窗",
         "description": "把会话视图做成 DSH 内部的浮窗：拖到左边收进左栏抽屉、拖到中间回到中栏、拖到右边停进右侧栏。"
       },
@@ -51,6 +65,20 @@
         "toMain": "Main conversation: ",
         "switchTo": "Switch to this conversation",
         "minimize": "Minimize",
+        "group": "Float group",
+        "groupTitle": "Float group",
+        "groupHint": "Pick a cell for this float. Until it is moved or resized, it keeps that cell; the edges between cells can be dragged.",
+        "groupHalves": "Two columns",
+        "groupQuad": "Four cells",
+        "groupLeft": "Left",
+        "groupRight": "Right",
+        "groupTL": "Top left",
+        "groupTR": "Top right",
+        "groupBL": "Bottom left",
+        "groupBR": "Bottom right",
+        "groupBlocked": "This cell already belongs to another float",
+        "groupRelease": "Take this float out of the group",
+        "groupSwitchBlocked": "Two floats share one column; move one away first",
         "close": "Close",
         "description": "Turns the Conversation view into a floating window inside DSH: drag it left to stow it in the left sidebar drawer, centre to return it to the middle column, right to dock it in the right sidebar."
       },
@@ -67,6 +95,22 @@
         "dock": "In der rechten Seitenleiste andocken",
         "toMain": "Hauptkonversation: ",
         "switchTo": "Zu dieser Konversation wechseln",
+        "minimize": "Minimieren",
+        "group": "Fenstergruppe",
+        "groupTitle": "Fenstergruppe",
+        "groupHint": "Wähle ein Feld für dieses Fenster. Solange es nicht verschoben oder in der Größe geändert wird, bleibt es im Feld; die Kanten zwischen den Feldern lassen sich ziehen.",
+        "groupHalves": "Zwei Spalten",
+        "groupQuad": "Vier Felder",
+        "groupLeft": "Links",
+        "groupRight": "Rechts",
+        "groupTL": "Oben links",
+        "groupTR": "Oben rechts",
+        "groupBL": "Unten links",
+        "groupBR": "Unten rechts",
+        "groupBlocked": "Dieses Feld gehört bereits einem anderen Fenster",
+        "groupRelease": "Gruppierung dieses Fensters aufheben",
+        "groupSwitchBlocked": "Zwei Fenster in derselben Spalte; erst eines herausnehmen",
+        "close": "Schließen",
         "description": "Macht die Konversationsansicht zu einem schwebenden Fenster innerhalb von DSH: nach links gezogen legt sie sich in der linken Seitenleiste ab, in der Mitte kehrt sie in die mittlere Spalte zurück, rechts dockt sie in der rechten Seitenleiste an."
       },
       "es": {
@@ -82,6 +126,22 @@
         "dock": "Acoplar en la barra derecha",
         "toMain": "Conversación principal: ",
         "switchTo": "Cambiar a esta conversación",
+        "minimize": "Minimizar",
+        "group": "Agrupar ventanas",
+        "groupTitle": "Agrupar ventanas",
+        "groupHint": "Elige una celda para esta ventana. Mientras no se mueva ni cambie de tamaño, ocupará esa celda; los bordes entre celdas se pueden arrastrar.",
+        "groupHalves": "Dos columnas",
+        "groupQuad": "Cuatro celdas",
+        "groupLeft": "Izquierda",
+        "groupRight": "Derecha",
+        "groupTL": "Arriba izq.",
+        "groupTR": "Arriba der.",
+        "groupBL": "Abajo izq.",
+        "groupBR": "Abajo der.",
+        "groupBlocked": "Esta celda ya pertenece a otra ventana",
+        "groupRelease": "Quitar esta ventana del grupo",
+        "groupSwitchBlocked": "Hay dos ventanas en la misma columna; mueve una antes de cambiar",
+        "close": "Cerrar",
         "description": "Convierte la vista de conversación en una ventana flotante dentro de DSH: a la izquierda se guarda en la barra lateral izquierda, al centro vuelve a la columna central, a la derecha se acopla a la barra lateral derecha."
       },
       "fr": {
@@ -97,6 +157,22 @@
         "dock": "Ancrer dans la barre latérale droite",
         "toMain": "Conversation principale : ",
         "switchTo": "Passer à cette conversation",
+        "minimize": "Réduire",
+        "group": "Grouper les fenêtres",
+        "groupTitle": "Grouper les fenêtres",
+        "groupHint": "Choisissez une cellule pour cette fenêtre. Tant qu'elle n'est ni déplacée ni redimensionnée, elle occupe la cellule ; les bords entre cellules se font glisser.",
+        "groupHalves": "Deux colonnes",
+        "groupQuad": "Quatre cellules",
+        "groupLeft": "Gauche",
+        "groupRight": "Droite",
+        "groupTL": "En haut à gauche",
+        "groupTR": "En haut à droite",
+        "groupBL": "En bas à gauche",
+        "groupBR": "En bas à droite",
+        "groupBlocked": "Cette cellule appartient déjà à une autre fenêtre",
+        "groupRelease": "Retirer cette fenêtre du groupe",
+        "groupSwitchBlocked": "Deux fenêtres dans la même colonne ; déplacez-en une avant de changer",
+        "close": "Fermer",
         "description": "Transforme la vue de conversation en une fenêtre flottante à l'intérieur de DSH : à gauche elle se range dans la barre latérale gauche, au centre elle revient dans la colonne centrale, à droite elle s'ancre dans la barre latérale droite."
       },
       "ja": {
@@ -112,6 +188,22 @@
         "dock": "右サイドバーにドッキング",
         "toMain": "メインの会話を",
         "switchTo": "この会話に切り替え",
+        "minimize": "最小化",
+        "group": "ウィンドウグループ",
+        "groupTitle": "ウィンドウグループ",
+        "groupHint": "このウィンドウを置く枠を選びます。移動もサイズ変更もしなければその枠を占め続け、枠の境目はドラッグできます。",
+        "groupHalves": "左右2分割",
+        "groupQuad": "4分割",
+        "groupLeft": "左",
+        "groupRight": "右",
+        "groupTL": "左上",
+        "groupTR": "右上",
+        "groupBL": "左下",
+        "groupBR": "右下",
+        "groupBlocked": "この枠は別のウィンドウが使用中です",
+        "groupRelease": "このウィンドウのグループを解除",
+        "groupSwitchBlocked": "同じ列に2つあります。先に1つを移動してください",
+        "close": "閉じる",
         "description": "会話ビューを DSH 内部のフロートウィンドウにします。左へドラッグすると左サイドバーに収まり、中央で中央列に戻り、右で右サイドバーにドッキングします。"
       },
       "pt": {
@@ -127,6 +219,22 @@
         "dock": "Ancorar na barra lateral direita",
         "toMain": "Conversa principal: ",
         "switchTo": "Mudar para esta conversa",
+        "minimize": "Minimizar",
+        "group": "Agrupar janelas",
+        "groupTitle": "Agrupar janelas",
+        "groupHint": "Escolha uma célula para esta janela. Enquanto não for movida nem redimensionada, ela ocupa a célula; as bordas entre células podem ser arrastadas.",
+        "groupHalves": "Duas colunas",
+        "groupQuad": "Quatro células",
+        "groupLeft": "Esquerda",
+        "groupRight": "Direita",
+        "groupTL": "Superior esquerda",
+        "groupTR": "Superior direita",
+        "groupBL": "Inferior esquerda",
+        "groupBR": "Inferior direita",
+        "groupBlocked": "Esta célula já pertence a outra janela",
+        "groupRelease": "Remover esta janela do grupo",
+        "groupSwitchBlocked": "Duas janelas na mesma coluna; mova uma antes de mudar",
+        "close": "Fechar",
         "description": "Transforma a vista de conversa em uma janela flutuante dentro do DSH: à esquerda ela fica na barra lateral esquerda, no centro volta à coluna central, à direita é ancorada na barra lateral direita."
       },
       "ru": {
@@ -142,6 +250,22 @@
         "dock": "Закрепить в правой панели",
         "toMain": "Основная беседа: ",
         "switchTo": "Перейти к этой беседе",
+        "minimize": "Свернуть",
+        "group": "Группа окон",
+        "groupTitle": "Группа окон",
+        "groupHint": "Выберите ячейку для этого окна. Пока оно не сдвинуто и не изменено в размере, оно занимает ячейку; границы ячеек можно тянуть.",
+        "groupHalves": "Две колонки",
+        "groupQuad": "Четыре ячейки",
+        "groupLeft": "Слева",
+        "groupRight": "Справа",
+        "groupTL": "Сверху слева",
+        "groupTR": "Сверху справа",
+        "groupBL": "Снизу слева",
+        "groupBR": "Снизу справа",
+        "groupBlocked": "Эта ячейка уже занята другим окном",
+        "groupRelease": "Убрать это окно из группы",
+        "groupSwitchBlocked": "В одной колонке два окна; сначала сдвиньте одно",
+        "close": "Закрыть",
         "description": "Превращает вид беседы в плавающее окно внутри DSH: влево — убрать в левую боковую панель, в центр — вернуть в средний столбец, вправо — закрепить в правой боковой панели."
       }
     }
@@ -1474,6 +1598,549 @@
      let windowZ = 700
     const WINDOW_Z_TOP = 900
 
+    const GROUP_MENU_ATTR = 'data-dsh-conversation-float-group-menu'
+    const GROUP_EDGE_ATTR = 'data-dsh-conversation-float-group-edge'
+    const GROUP_CELL_ATTR = 'data-dsh-conversation-float-group-cell'
+    const GROUP_HOLD_ATTR = 'data-dsh-conversation-float-group-held'
+    const GROUP_BUTTON_ATTR = 'data-dsh-conversation-float-group-button'
+    const GROUP_MIN = 220
+    const GROUP_TITLE_MAX = 16
+
+    let group = null
+    let groupMenu = null
+    let groupEdges = null
+    let groupCloseTimer = null
+    let groupNotice = ''
+    let groupNoticeTimer = null
+
+    function ensureGroup() {
+      if (group === null) group = { mode: 'halves', x: 0.5, y: 0.5, seats: new Map() }
+      return group
+    }
+
+    function groupSeat(sessionId) {
+      if (group === null || sessionId === null) return null
+      return group.seats.get(sessionId) ?? null
+    }
+
+    function groupTitleOf(sessionId) {
+      const raw = sessionTitle(sessionId) ?? t('floatTitle')
+      const chars = Array.from(raw)
+      return chars.length > GROUP_TITLE_MAX ? chars.slice(0, GROUP_TITLE_MAX - 1).join('') + '…' : raw
+    }
+
+    function groupCellOwner(cell) {
+      if (group === null) return null
+      for (const [sessionId, seat] of group.seats) {
+        if (seat.cells.includes(cell)) return sessionId
+      }
+      return null
+    }
+
+    function groupCellsOf(mode, cellId) {
+      if (mode === 'halves') return cellId === 'l' ? ['tl', 'bl'] : ['tr', 'br']
+      return [cellId]
+    }
+
+    function groupTargetSession() {
+      const top = topWindow()
+      if (top !== null) return top
+      const live = liveSession()
+      return live !== null && windows.has(live) ? live : null
+    }
+
+    function groupCellState(mode, cellId, mine = groupTargetSession()) {
+      const cells = groupCellsOf(mode, cellId)
+      let owner = null
+      let foreign = false
+      let heldMine = false
+      for (const cell of cells) {
+        const held = groupCellOwner(cell)
+        if (held === null) continue
+        if (owner === null) owner = held
+        if (held === mine) heldMine = true
+        else foreign = true
+      }
+      return {
+        cells,
+        owner,
+        mine,
+        self: heldMine,
+        free: !foreign,
+      }
+    }
+
+    function groupArea() {
+      const top = windowTopInset()
+      const width = Math.max(240, window.innerWidth)
+      const height = Math.max(GROUP_MIN, window.innerHeight - top)
+      return { x: 0, y: Math.round(top), width, height }
+    }
+
+    function groupLayout() {
+      const area = groupArea()
+      const group0 = ensureGroup()
+      const minX = Math.min(GROUP_MIN, Math.max(120, Math.floor(area.width / 2)))
+      const minY = Math.min(GROUP_MIN, Math.max(120, Math.floor(area.height / 2)))
+      const wantedX = area.x + Math.round(area.width * group0.x)
+      const wantedY = area.y + Math.round(area.height * group0.y)
+      const splitX = Math.max(area.x + minX, Math.min(wantedX, area.x + area.width - minX))
+      const splitY = Math.max(area.y + minY, Math.min(wantedY, area.y + area.height - minY))
+      return {
+        area, splitX, splitY, minX, minY,
+        halves: {
+          l: { x: area.x, y: area.y, width: splitX - area.x, height: area.height },
+          r: { x: splitX, y: area.y, width: area.x + area.width - splitX, height: area.height },
+        },
+        quad: {
+          tl: { x: area.x, y: area.y, width: splitX - area.x, height: splitY - area.y },
+          tr: { x: splitX, y: area.y, width: area.x + area.width - splitX, height: splitY - area.y },
+          bl: { x: area.x, y: splitY, width: splitX - area.x, height: area.y + area.height - splitY },
+          br: { x: splitX, y: splitY, width: area.x + area.width - splitX, height: area.y + area.height - splitY },
+        },
+      }
+    }
+
+    function groupSeatRect(seat, laid) {
+      if (ensureGroup().mode === 'halves') {
+        return laid.halves[seat.cells[0] === 'tl' || seat.cells[0] === 'bl' ? 'l' : 'r']
+      }
+      return laid.quad[seat.cells[0]]
+    }
+
+    function releaseGroupSeat(sessionId) {
+      if (group === null || sessionId === null) return false
+      if (!group.seats.has(sessionId)) return false
+      group.seats.delete(sessionId)
+      if (group.seats.size === 0) {
+        group.x = 0.5
+        group.y = 0.5
+      }
+      const win = windows.get(sessionId)
+      if (win !== undefined) {
+        win.groupHeld = false
+        win.el.removeAttribute(GROUP_HOLD_ATTR)
+        win.el.style.minWidth = ''
+        win.el.style.minHeight = ''
+      }
+      if (groupMenu !== null && !groupMenu.el.hidden) renderGroupMenu(groupMenu)
+      syncGroupEdges()
+      return true
+    }
+
+    function reflowGroupMode(mode) {
+      const g = ensureGroup()
+      if (g.mode === mode) return true
+      if (mode === 'halves') {
+        const columns = new Set()
+        for (const seat of g.seats.values()) {
+          const left = seat.cells.some((cell) => cell === 'tl' || cell === 'bl')
+          const column = left ? 'l' : 'r'
+          if (columns.has(column)) return false
+          columns.add(column)
+        }
+        for (const seat of g.seats.values()) {
+          const left = seat.cells.some((cell) => cell === 'tl' || cell === 'bl')
+          seat.cells = left ? ['tl', 'bl'] : ['tr', 'br']
+        }
+      } else {
+        for (const seat of g.seats.values()) {
+          const cell = seat.cells.find((id) => id === 'tl' || id === 'bl') ?? seat.cells[0]
+          seat.cells = [cell]
+        }
+      }
+      g.mode = mode
+      return true
+    }
+
+    function applyGroupLayout(precomputed = null) {
+      if (group === null || group.seats.size === 0) {
+        syncGroupEdges(precomputed)
+        return false
+      }
+      const laid = precomputed === null ? groupLayout() : precomputed
+      for (const [sessionId, seat] of [...group.seats]) {
+        const win = windows.get(sessionId)
+        if (win === undefined) {
+          group.seats.delete(sessionId)
+          continue
+        }
+        const rect = groupSeatRect(seat, laid)
+        if (win.groupHeld !== true) {
+          win.groupHeld = true
+          win.el.setAttribute(GROUP_HOLD_ATTR, '')
+          win.el.style.minWidth = '0'
+          win.el.style.minHeight = '0'
+        }
+        applyWindowRect(win, rect)
+      }
+      syncGroupEdges(laid)
+      return true
+    }
+
+    function snapToGroupCell(mode, cellId, sessionId) {
+      if (sessionId === null || !windows.has(sessionId)) return false
+      const state = groupCellState(mode, cellId, sessionId)
+      if (!state.free) return false
+      const g = ensureGroup()
+      if (g.mode !== mode && !reflowGroupMode(mode)) {
+        flashGroupMenu(t('groupSwitchBlocked'))
+        return false
+      }
+      g.seats.delete(sessionId)
+      g.seats.set(sessionId, { cells: groupCellsOf(mode, cellId).slice() })
+      showWindow(sessionId)
+      applyGroupLayout()
+      notifyState()
+      return true
+    }
+
+    function groupEdgeActive(laid, axis) {
+      if (group === null || group.seats.size === 0) return false
+      if (group.mode === 'halves') return axis === 'v'
+      const tl = groupCellOwner('tl') !== null
+      const tr = groupCellOwner('tr') !== null
+      const bl = groupCellOwner('bl') !== null
+      const br = groupCellOwner('br') !== null
+      if (axis === 'v') {
+        if ((tl || bl) && (tr || br)) return true
+        return (tl && bl) || (tr && br)
+      }
+      if ((tl || tr) && (bl || br)) return true
+      return (tl && tr) || (bl && br)
+    }
+
+    function makeGroupEdge(axis) {
+      const el = document.createElement('div')
+      el.setAttribute(GROUP_EDGE_ATTR, axis)
+      el.setAttribute('data-edge', axis)
+      if (axis === 'v') {
+        el.style.cssText = 'position:fixed;z-index:950;width:8px;cursor:col-resize;touch-action:none'
+      } else {
+        el.style.cssText = 'position:fixed;z-index:950;height:8px;cursor:row-resize;touch-action:none'
+      }
+      document.body.appendChild(el)
+      let drag = null
+      let frame = 0
+      const flush = () => {
+        frame = 0
+        if (drag === null) return
+        const dx = drag.axis === 'v' ? drag.targetX - drag.startX : 0
+        const dy = drag.axis === 'h' ? drag.targetY - drag.startY : 0
+        el.style.transform = dx === 0 && dy === 0
+          ? ''
+          : 'translate3d(' + dx + 'px,' + dy + 'px,0)'
+      }
+      el.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 || group === null) return
+        if (frame !== 0) {
+          cancelAnimationFrame(frame)
+          frame = 0
+        }
+        const laid = groupLayout()
+        drag = {
+          axis,
+          area: laid.area,
+          minX: laid.minX,
+          minY: laid.minY,
+          startX: laid.splitX,
+          startY: laid.splitY,
+          targetX: laid.splitX,
+          targetY: laid.splitY,
+          moved: false,
+        }
+        el.setAttribute('data-dragging', '')
+        el.style.willChange = 'transform'
+        try { el.setPointerCapture(event.pointerId) } catch {   }
+        event.preventDefault()
+        event.stopPropagation()
+      })
+      el.addEventListener('pointermove', (event) => {
+        if (drag === null) return
+        const { area, minX, minY } = drag
+        if (drag.axis === 'v') {
+          const x = Math.max(area.x + minX, Math.min(event.clientX, area.x + area.width - minX))
+          drag.targetX = x
+          ensureGroup().x = (x - area.x) / area.width
+        } else {
+          const y = Math.max(area.y + minY, Math.min(event.clientY, area.y + area.height - minY))
+          drag.targetY = y
+          ensureGroup().y = (y - area.y) / area.height
+        }
+        drag.moved = true
+        if (frame === 0) frame = requestAnimationFrame(flush)
+        event.preventDefault()
+      })
+      const stop = () => {
+        if (frame !== 0) {
+          cancelAnimationFrame(frame)
+          frame = 0
+        }
+        if (drag === null) return
+        const moved = drag.moved
+        drag = null
+        el.style.transform = ''
+        el.style.willChange = ''
+        el.removeAttribute('data-dragging')
+        if (moved) applyGroupLayout()
+      }
+      el.addEventListener('pointerup', stop)
+      el.addEventListener('pointercancel', stop)
+      return { el }
+    }
+
+    function syncGroupEdges(precomputed = null) {
+      if (group === null || group.seats.size === 0) {
+        if (groupEdges !== null) {
+          groupEdges.v.el.style.display = 'none'
+          groupEdges.h.el.style.display = 'none'
+        }
+        return
+      }
+      const laid = precomputed === null ? groupLayout() : precomputed
+      if (groupEdges === null) groupEdges = { v: makeGroupEdge('v'), h: makeGroupEdge('h') }
+      const v = groupEdges.v.el
+      v.style.display = groupEdgeActive(laid, 'v') ? '' : 'none'
+      v.style.left = (laid.splitX - 4) + 'px'
+      v.style.top = laid.area.y + 'px'
+      v.style.height = laid.area.height + 'px'
+      const hz = groupEdges.h.el
+      hz.style.display = groupEdgeActive(laid, 'h') ? '' : 'none'
+      hz.style.left = laid.area.x + 'px'
+      hz.style.top = (laid.splitY - 4) + 'px'
+      hz.style.width = laid.area.width + 'px'
+    }
+
+    function buildGroupMenu() {
+      if (groupMenu !== null) return groupMenu
+      const el = document.createElement('div')
+      el.setAttribute(GROUP_MENU_ATTR, '')
+      el.className = 'dsw-group-menu'
+      el.hidden = true
+      el.addEventListener('pointerdown', (event) => event.stopPropagation())
+      el.addEventListener('pointerenter', () => cancelGroupClose())
+      el.addEventListener('pointerleave', () => scheduleGroupClose())
+      document.body.appendChild(el)
+      groupMenu = { el, anchor: null, pinned: false, owner: null }
+      return groupMenu
+    }
+
+    function renderGroupMenu(menu) {
+      const el = menu.el
+      const mine = menu.owner !== null ? menu.owner : groupTargetSession()
+      el.textContent = ''
+      const title = document.createElement('div')
+      title.className = 'dsw-group-title'
+      title.textContent = t('groupTitle')
+      const hint = document.createElement('div')
+      hint.className = 'dsw-group-hint'
+      hint.textContent = groupNotice !== '' ? groupNotice : t('groupHint')
+      el.appendChild(title)
+      el.appendChild(hint)
+
+      const makeCell = (mode, cellId, label) => {
+        const state = groupCellState(mode, cellId, mine)
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.setAttribute(GROUP_CELL_ATTR, mode + ':' + cellId)
+        const classes = ['dsw-group-cell']
+        if (state.self && state.free) classes.push('is-self')
+        else if (state.owner !== null) classes.push('is-owned')
+        if (!state.free) classes.push('is-blocked')
+        button.className = classes.join(' ')
+        button.disabled = !state.free
+        const fullName = state.owner === null ? '' : (sessionTitle(state.owner) ?? t('floatTitle'))
+        const name = state.owner === null ? '' : groupTitleOf(state.owner)
+        button.title = button.disabled ? t('groupBlocked') : fullName !== '' ? fullName : label
+        const caption = document.createElement('span')
+        caption.className = 'dsw-group-cell-label'
+        caption.textContent = label
+        button.appendChild(caption)
+        if (name !== '') {
+          const note = document.createElement('span')
+          note.className = 'dsw-group-cell-note'
+          note.textContent = name
+          button.appendChild(note)
+        }
+        button.addEventListener('click', (event) => {
+          event.stopPropagation()
+          if (snapToGroupCell(mode, cellId, mine)) closeGroupMenu()
+          else renderGroupMenu(menu)
+        })
+        return button
+      }
+
+      const section = (mode, labelKey, cells) => {
+        const box = document.createElement('div')
+        box.className = 'dsw-group-section'
+        const heading = document.createElement('div')
+        heading.className = 'dsw-group-section-title'
+        heading.textContent = t(labelKey)
+        const diagram = document.createElement('div')
+        diagram.className = 'dsw-group-diagram'
+        diagram.setAttribute('data-mode', mode)
+        for (const [cellId, cellLabel] of cells) diagram.appendChild(makeCell(mode, cellId, cellLabel))
+        box.appendChild(heading)
+        box.appendChild(diagram)
+        el.appendChild(box)
+      }
+
+      section('halves', 'groupHalves', [['l', t('groupLeft')], ['r', t('groupRight')]])
+      section('quad', 'groupQuad', [
+        ['tl', t('groupTL')], ['tr', t('groupTR')],
+        ['bl', t('groupBL')], ['br', t('groupBR')],
+      ])
+
+      if (mine !== null && groupSeat(mine) !== null) {
+        const release = document.createElement('button')
+        release.type = 'button'
+        release.className = 'dsw-group-release'
+        release.textContent = t('groupRelease')
+        release.addEventListener('click', (event) => {
+          event.stopPropagation()
+          releaseGroupSeat(mine)
+          renderGroupMenu(menu)
+        })
+        el.appendChild(release)
+      }
+    }
+
+    function positionGroupMenu(menu) {
+      if (menu.anchor === null) return
+      const anchor = menu.anchor.getBoundingClientRect()
+      const box = menu.el.getBoundingClientRect()
+      const gap = 6
+      let left = anchor.right - box.width
+      left = Math.max(8, Math.min(left, window.innerWidth - box.width - 8))
+      let top = anchor.bottom + gap
+      if (top + box.height > window.innerHeight - 8) top = Math.max(8, anchor.top - box.height - gap)
+      menu.el.style.left = Math.round(left) + 'px'
+      menu.el.style.top = Math.round(top) + 'px'
+    }
+
+    function openGroupMenu(anchor, pinned, owner = null) {
+      const menu = buildGroupMenu()
+      cancelGroupClose()
+      menu.anchor = anchor
+      menu.pinned = pinned === true
+      menu.owner = owner
+      groupNotice = ''
+      renderGroupMenu(menu)
+      menu.el.hidden = false
+      positionGroupMenu(menu)
+    }
+
+    function closeGroupMenu() {
+      cancelGroupClose()
+      if (groupMenu === null) return
+      groupMenu.pinned = false
+      groupMenu.anchor = null
+      groupMenu.owner = null
+      groupMenu.el.hidden = true
+      groupNotice = ''
+    }
+
+    function scheduleGroupClose() {
+      if (groupMenu === null || groupMenu.pinned) return
+      cancelGroupClose()
+      groupCloseTimer = window.setTimeout(() => {
+        groupCloseTimer = null
+        if (groupMenu !== null && !groupMenu.pinned) closeGroupMenu()
+      }, 260)
+    }
+
+    function cancelGroupClose() {
+      if (groupCloseTimer === null) return
+      window.clearTimeout(groupCloseTimer)
+      groupCloseTimer = null
+    }
+
+    function flashGroupMenu(message) {
+      groupNotice = message
+      if (groupMenu !== null && !groupMenu.el.hidden) renderGroupMenu(groupMenu)
+      if (groupNoticeTimer !== null) window.clearTimeout(groupNoticeTimer)
+      groupNoticeTimer = window.setTimeout(() => {
+        groupNoticeTimer = null
+        groupNotice = ''
+        if (groupMenu !== null && !groupMenu.el.hidden) renderGroupMenu(groupMenu)
+      }, 1800)
+    }
+
+    function syncGroupMenu() {
+      if (groupMenu === null || groupMenu.el.hidden) return
+      renderGroupMenu(groupMenu)
+      positionGroupMenu(groupMenu)
+    }
+
+    function groupGlyph() {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      svg.setAttribute('viewBox', '0 0 16 16')
+      svg.setAttribute('width', '16')
+      svg.setAttribute('height', '16')
+      svg.setAttribute('fill', 'none')
+      svg.setAttribute('stroke', 'currentColor')
+      svg.setAttribute('stroke-width', '1.4')
+      svg.setAttribute('stroke-linejoin', 'round')
+      svg.setAttribute('aria-hidden', 'true')
+      svg.style.display = 'block'
+      const frame = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+      frame.setAttribute('x', '2')
+      frame.setAttribute('y', '2.5')
+      frame.setAttribute('width', '12')
+      frame.setAttribute('height', '11')
+      frame.setAttribute('rx', '2')
+      const split = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      split.setAttribute('d', 'M8 2.5v11M2 8h12')
+      svg.appendChild(frame)
+      svg.appendChild(split)
+      return svg
+    }
+
+    function groupButton(sessionId) {
+      const button = windowButton(t('group'), groupGlyph(), () => {
+        if (groupMenu !== null && !groupMenu.el.hidden && groupMenu.anchor === button) {
+          if (groupMenu.pinned) closeGroupMenu()
+          else {
+            groupMenu.pinned = true
+            renderGroupMenu(groupMenu)
+          }
+          return
+        }
+        openGroupMenu(button, true, sessionId)
+      })
+      button.setAttribute(GROUP_BUTTON_ATTR, '')
+      button.addEventListener('pointerenter', () => {
+        if (groupMenu === null || groupMenu.el.hidden) openGroupMenu(button, false, sessionId)
+        else {
+          groupMenu.anchor = button
+          groupMenu.owner = sessionId
+          groupMenu.pinned = false
+          cancelGroupClose()
+          renderGroupMenu(groupMenu)
+          positionGroupMenu(groupMenu)
+        }
+      })
+      button.addEventListener('pointerleave', () => scheduleGroupClose())
+      return button
+    }
+
+    function teardownGroup() {
+      cancelGroupClose()
+      if (groupNoticeTimer !== null) window.clearTimeout(groupNoticeTimer)
+      groupNoticeTimer = null
+      if (group !== null) group.seats.clear()
+      if (groupMenu !== null) {
+        groupMenu.el.remove()
+        groupMenu = null
+      }
+      if (groupEdges !== null) {
+        groupEdges.v.el.remove()
+        groupEdges.h.el.remove()
+        groupEdges = null
+      }
+      group = null
+    }
+
     function readWindowRect(sessionId) {
       const rect = windowRects.get(sessionId)
       if (rect === undefined) return null
@@ -1508,7 +2175,11 @@
     }
 
      function reclampWindows() {
-      for (const win of windows.values()) applyWindowRect(win, clampRect(win.rect))
+      for (const win of windows.values()) {
+        if (win.groupHeld === true) continue
+        applyWindowRect(win, clampRect(win.rect))
+      }
+      if (group !== null && group.seats.size > 0) applyGroupLayout()
     }
 
     function defaultWindowRect() {
@@ -1524,11 +2195,13 @@
     }
 
     function applyWindowRect(win, rect) {
+      const prev = win.appliedRect
+      if (prev === undefined || prev.x !== rect.x) win.el.style.left = rect.x + 'px'
+      if (prev === undefined || prev.y !== rect.y) win.el.style.top = rect.y + 'px'
+      if (prev === undefined || prev.width !== rect.width) win.el.style.width = rect.width + 'px'
+      if (prev === undefined || prev.height !== rect.height) win.el.style.height = rect.height + 'px'
+      win.appliedRect = { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
       win.rect = rect
-      win.el.style.left = rect.x + 'px'
-      win.el.style.top = rect.y + 'px'
-      win.el.style.width = rect.width + 'px'
-      win.el.style.height = rect.height + 'px'
       placeResizer(win)
     }
 
@@ -1699,7 +2372,8 @@
       button.type = 'button'
       button.setAttribute('aria-label', label)
       button.title = label
-      button.textContent = glyph
+      if (typeof glyph === 'string') button.textContent = glyph
+      else if (glyph !== null && glyph !== undefined) button.appendChild(glyph)
         button.style.cssText = 'width:30px;height:30px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-secondary);font:14px/1 system-ui;cursor:pointer'
       button.addEventListener('pointerdown', (event) => {
         event.stopPropagation()
@@ -1761,6 +2435,7 @@
         const chip = switchChip(() => switchToWindow(sessionId))
       header.appendChild(chip)
       header.appendChild(windowButton(t('minimize'), '—', () => minimiseWindow(sessionId)))
+      header.appendChild(groupButton(sessionId))
       header.appendChild(windowButton(t('close'), '✕', () => closeWindow(sessionId)))
       const scrollbar = document.createElement('div')
       scrollbar.setAttribute(WINDOW_SCROLLBAR_ATTR, '')
@@ -1776,6 +2451,7 @@
       const win = {
         el, body, title, header, resizer, scrollbar, scrollThumb, switchChip: chip,
         rect: readWindowRect(sessionId) ?? defaultWindowRect(),
+        groupHeld: false,
       }
       windows.set(sessionId, win)
       applyWindowRect(win, clampRect(win.rect))
@@ -1793,15 +2469,22 @@
       win.el.addEventListener('pointerdown', () => raiseWindow(sessionId), true)
       win.header.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return
-        grab = { x: event.clientX, y: event.clientY, rect: win.rect }
+        closeGroupMenu()
+        grab = { x: event.clientX, y: event.clientY, rect: win.rect, moved: false }
         try { win.header.setPointerCapture(event.pointerId) } catch {   }
         event.preventDefault()
       })
       win.header.addEventListener('pointermove', (event) => {
         if (grab === null) return
+        const dx = event.clientX - grab.x
+        const dy = event.clientY - grab.y
+        if (!grab.moved && (Math.abs(dx) > 2 || Math.abs(dy) > 2)) {
+          grab.moved = true
+          releaseGroupSeat(sessionId)
+        }
         applyWindowRect(win, clampRect({
-          x: grab.rect.x + (event.clientX - grab.x),
-          y: grab.rect.y + (event.clientY - grab.y),
+          x: grab.rect.x + dx,
+          y: grab.rect.y + dy,
           width: grab.rect.width,
           height: grab.rect.height,
         }))
@@ -1817,18 +2500,25 @@
       let sizing = null
       win.resizer.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return
-        sizing = { x: event.clientX, y: event.clientY, rect: win.rect }
+        closeGroupMenu()
+        sizing = { x: event.clientX, y: event.clientY, rect: win.rect, moved: false }
         try { win.resizer.setPointerCapture(event.pointerId) } catch {   }
         event.preventDefault()
         event.stopPropagation()
       })
       win.resizer.addEventListener('pointermove', (event) => {
         if (sizing === null) return
+        const dx = event.clientX - sizing.x
+        const dy = event.clientY - sizing.y
+        if (!sizing.moved && (Math.abs(dx) > 2 || Math.abs(dy) > 2)) {
+          sizing.moved = true
+          releaseGroupSeat(sessionId)
+        }
         applyWindowRect(win, clampRect({
           x: sizing.rect.x,
           y: sizing.rect.y,
-          width: sizing.rect.width + (event.clientX - sizing.x),
-          height: sizing.rect.height + (event.clientY - sizing.y),
+          width: sizing.rect.width + dx,
+          height: sizing.rect.height + dy,
         }))
       })
       const settled = () => {
@@ -1928,6 +2618,7 @@
     function hideWindow(sessionId) {
       const win = windows.get(sessionId)
       if (win === undefined) return
+      releaseGroupSeat(sessionId)
       win.el.hidden = true
          if (liveSession() === sessionId) {
         untilFrame(() => {
@@ -1941,6 +2632,11 @@
     function destroyWindow(sessionId) {
       const win = windows.get(sessionId)
       if (win === undefined) return
+      if (groupMenu !== null && !groupMenu.el.hidden && groupMenu.anchor !== null) {
+        const holder = groupMenu.anchor.closest('[' + WINDOW_ATTR + ']')
+        if (holder !== null && holder.getAttribute(WINDOW_ATTR) === sessionId) closeGroupMenu()
+      }
+      releaseGroupSeat(sessionId)
       windows.delete(sessionId)
         if (movedColumn !== null && win.el.contains(movedColumn)) detachColumn()
       if (typeof win.stopBandDrag === 'function') {
@@ -2333,6 +3029,79 @@
   background: var(--dsw-alias-bg-base, #fff);
   border-radius: 999px; padding: 4px 14px;
 }
+
+[data-dsh-conversation-float-group-held] {
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1px var(--dsw-alias-brand-primary, #4d6bfe), 0 18px 48px rgba(15, 23, 42, .28);
+}
+
+.dsw-group-menu {
+  position: fixed; z-index: 970; width: 258px; box-sizing: border-box;
+  padding: 11px; border-radius: 12px;
+  background: var(--dsw-alias-bg-base, #fff);
+  border: 1px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, .14));
+  box-shadow: 0 16px 38px rgba(15, 23, 42, .24);
+  color: var(--dsw-alias-label-primary, #111);
+  font: 12px/1.35 ui-sans-serif, system-ui;
+}
+.dsw-group-menu[hidden] { display: none; }
+.dsw-group-title { font-weight: 600; font-size: 12px; }
+.dsw-group-hint {
+  margin: 3px 0 8px; font-size: 11px;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+}
+.dsw-group-section { margin-top: 8px; }
+.dsw-group-section-title {
+  margin-bottom: 5px; font-size: 11px;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+}
+.dsw-group-diagram { display: grid; gap: 4px; grid-template-columns: 1fr 1fr; }
+.dsw-group-diagram[data-mode="quad"] { grid-template-rows: 38px 38px; }
+.dsw-group-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; min-width: 0; min-height: 38px; padding: 3px 5px; box-sizing: border-box; overflow: hidden;
+  border: 1px dashed var(--dsw-alias-border-l3, rgba(0, 0, 0, .3));
+  border-radius: 7px; background: transparent; color: inherit;
+  font: 11px/1.2 ui-sans-serif, system-ui; cursor: pointer;
+}
+.dsw-group-cell:hover:not(:disabled) {
+  border-color: var(--dsw-alias-brand-primary, #4d6bfe);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4d6bfe) 8%, transparent);
+}
+.dsw-group-cell.is-owned, .dsw-group-cell.is-self {
+  border-style: solid;
+  border-color: var(--dsw-alias-brand-primary, #4d6bfe);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4d6bfe) 12%, transparent);
+}
+.dsw-group-cell.is-blocked, .dsw-group-cell:disabled { opacity: .4; cursor: not-allowed; }
+.dsw-group-cell-label { font-weight: 600; }
+.dsw-group-cell-note {
+  display: block; width: 100%; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 10px; color: var(--dsw-alias-label-secondary, #6b7280);
+}
+.dsw-group-release {
+  width: 100%; margin-top: 9px; padding: 6px 8px;
+  border: 0; border-radius: 7px;
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, .06));
+  color: var(--dsw-alias-label-primary, #111);
+  font: 11px/1 ui-sans-serif, system-ui; cursor: pointer;
+}
+.dsw-group-release:hover { background: var(--dsw-alias-brand-primary, #4d6bfe); color: #fff; }
+
+[data-dsh-conversation-float-group-edge] {
+  position: fixed; z-index: 950;
+  touch-action: none; background: transparent;
+}
+[data-dsh-conversation-float-group-edge]::after {
+  content: ''; position: absolute; border-radius: 2px;
+  background: var(--dsw-alias-brand-primary, #4d6bfe);
+  opacity: .38; transition: opacity .12s ease;
+}
+[data-dsh-conversation-float-group-edge]:hover::after { opacity: .95; }
+[data-dsh-conversation-float-group-edge][data-dragging]::after { opacity: .95; }
+[data-dsh-conversation-float-group-edge][data-edge="v"]::after { left: 3px; top: 0; bottom: 0; width: 2px; }
+[data-dsh-conversation-float-group-edge][data-edge="h"]::after { top: 3px; left: 0; right: 0; height: 2px; }
 `
 
     function Styles() {
@@ -2357,7 +3126,12 @@
     }
 
      function escapeOnKey(event) {
-      if (event.key !== 'Escape' || !chromeless) return
+      if (event.key !== 'Escape') return
+      if (groupMenu !== null && !groupMenu.el.hidden) {
+        closeGroupMenu()
+        return
+      }
+      if (!chromeless) return
       revealChrome()
     }
 
@@ -2609,7 +3383,7 @@
       inject: ['slots', 'locale'],
       apply(ctx) {
         ctxRef = ctx
-          try { window.__dshFloatBuild = 'nosnapshot-0.3.4' } catch {   }
+          try { window.__dshFloatBuild = 'nosnapshot-0.3.5' } catch {   }
         ctx.effect(() => {
           try {
             return ctx.locale.register(NS, Object.fromEntries(LOCALES.map((id) => [id, { title: COPY[id].floatTitle, description: COPY[id].description }])))
@@ -2639,6 +3413,15 @@
         ctx.effect(() => {
           window.addEventListener('keydown', escapeOnKey, true)
           document.addEventListener('click', taskbarRowPress, true)
+            const onGroupOutside = (event) => {
+            if (groupMenu === null || groupMenu.el.hidden) return
+            const target = event.target
+            if (!(target instanceof Element)) return
+            if (target.closest('[' + GROUP_MENU_ATTR + ']') !== null) return
+            if (target.closest('[' + GROUP_BUTTON_ATTR + ']') !== null) return
+            closeGroupMenu()
+          }
+          document.addEventListener('pointerdown', onGroupOutside, true)
             const onHand = (event) => {
             const target = event.target
             if (!(target instanceof Element)) return
@@ -2656,6 +3439,7 @@
             window.removeEventListener('keydown', escapeOnKey, true)
             window.removeEventListener('keydown', onBarKey, true)
             document.removeEventListener('click', taskbarRowPress, true)
+            document.removeEventListener('pointerdown', onGroupOutside, true)
             window.removeEventListener('pointerdown', onHand, true)
           }
         })
@@ -2786,6 +3570,16 @@
               scanned: scanned === null ? null : columnSession(scanned),
               columns: document.querySelectorAll('[data-conversation-session]').length,
               windows: windows.size,
+              group: group === null ? null : {
+                mode: group.mode,
+                x: Math.round(group.x * 1000) / 1000,
+                y: Math.round(group.y * 1000) / 1000,
+                seats: [...group.seats].map(([id, seat]) => ({ id, cells: seat.cells.slice() })),
+                edges: groupEdges === null ? null : {
+                  v: groupEdges.v.el.style.display !== 'none',
+                  h: groupEdges.h.el.style.display !== 'none',
+                },
+              },
               rescue: {
                 rows: rescueRows.size,
                 sessions: [...rescueRows.keys()],
@@ -2820,11 +3614,14 @@
           }
         }
         ctx.effect(() => {
+          const onGroupResize = () => { if (groupMenu !== null && !groupMenu.el.hidden) positionGroupMenu(groupMenu) }
           window.addEventListener('resize', reclampWindows)
           window.addEventListener('resize', scheduleRescueSync)
+          window.addEventListener('resize', onGroupResize)
           return () => {
             window.removeEventListener('resize', reclampWindows)
             window.removeEventListener('resize', scheduleRescueSync)
+            window.removeEventListener('resize', onGroupResize)
           }
         })
 
@@ -2874,6 +3671,7 @@
 
         ctx.effect(() => () => {
             rescueSyncOff = true
+          teardownGroup()
           cancelWaits()
           hidePreview()
           for (const el of document.querySelectorAll(`[${TRANSIT_ATTR}]`)) el.removeAttribute(TRANSIT_ATTR)

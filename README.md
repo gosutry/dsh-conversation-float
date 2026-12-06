@@ -16,6 +16,7 @@ The plugin moves the conversation itself into a floating window inside DSH inste
 - **Right dock**: the conversation docks into the right sidebar as a tab and is saved with that session's right-sidebar layout. When the right bar is collapsed, a recovery entry with the right-sidebar glyph appears in the left bar; clicking it switches back to the session and expands the right bar.
 - **Multiple windows**: one window per session; clicking one raises it. A window for a session that is not current shows a read-only transcript; when raised, it offers "Switch to this conversation".
 - **Hiding the interface**: while a window exists, the conversation-header button toggles "Hide DSH" / "Show DSH", hiding the DSH interface outside the floating window; Esc restores it. If the last window is stowed while the interface is hidden, the interface returns and both sidebars are collapsed.
+- **Float grouping**: the four-pane grid button between minimise and close opens a cell picker with two layouts, two columns or four cells (top-left/right, bottom-left/right). Picking a cell snaps this float into it; as long as the float is not moved or resized it keeps the cell. Shared edges drag: the column divider, plus the row divider in the four-cell layout. Empty or partly held slots stay locked, and two floats in one column block that whole-column slot. Dragging the shared edge moves a preview line and applies the new pane sizes on release, so the conversation is not reflowed every frame; when the last grouped float leaves, the splits return to the centre so the next group starts aligned.
 - **Sidebar menu**: the left bar offers "Stow the conversation here", the right bar "Move the conversation here"; the entry is hidden when the conversation is already there.
 - **Interface languages**: Chinese, English, German, Spanish, French, Japanese, Portuguese, Russian.
 
@@ -26,6 +27,8 @@ The plugin moves the conversation itself into a floating window inside DSH inste
 | Open the float | window icon in the conversation header | creates a window when none exists; recalls a stowed window; toggles interface hiding when the window is on screen |
 | Move | drag the title bar | the window moves, always kept inside the visible area |
 | Resize | drag the bottom-right corner | changes width and height |
+| Group | the four-pane grid button in the title bar | opens the two/four-cell picker; hover opens, click pins |
+| Shared edge | drag the line between occupied cells | one side shrinks, the neighbour grows |
 | Stow | "—" in the title bar | hides the window; the left taskbar keeps its row |
 | Close | "✕" in the title bar | closes the tab; the conversation returns to the main column |
 | Switch places | hold the title bar for about 1.2 s, then drag to a target | left: stow; centre: return; right: dock |
