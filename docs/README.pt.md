@@ -24,9 +24,9 @@ O mesmo botão percorre três estados:
 2. ocultar a interface do DSH e deixar apenas o flutuante;
 3. mostrar novamente a interface do DSH.
 
-Fechar o flutuante, minimizá-lo na barra lateral esquerda ou ancorá-lo na barra lateral direita repõe as barras laterais na disposição captada quando o flutuante abriu. A captura é feita uma vez e não é substituída enquanto a janela estiver aberta. As alterações que fizer nas barras laterais enquanto o flutuante está aberto não são acompanhadas.
+Fechar o flutuante ou minimizá-lo na barra lateral esquerda deixa as barras laterais onde estão. Ficam exatamente como as deixou, e as alterações que fizer enquanto o flutuante está aberto passam para a disposição depois de o fechar: o plugin não guarda nem repõe qualquer captura das barras laterais. Ancorar é diferente — a conversa passa a ser uma página da própria barra lateral direita do DSH, e o DSH passa a gerir essa barra.
 
-O botão **—** da janela minimiza-a: a janela desaparece, mas a sua linha na barra de tarefas da barra lateral esquerda mantém-se. Clique nessa linha para a trazer de volta. O botão **✕** fecha-a de vez: a janela e a sua linha desaparecem, e a conversa volta para a coluna central.
+O botão **—** da janela minimiza-a: a janela desaparece, mas a sua linha na barra de tarefas da barra lateral esquerda mantém-se. Clique nessa linha para a trazer de volta. Quando o flutuante era a única coisa no ecrã, **—** também traz a interface do DSH de volta e afasta as duas barras laterais, pelo que minimizar nunca deixa uma página em branco. O botão **✕** fecha-a de vez: a janela e a sua linha desaparecem, e a conversa volta para a coluna central.
 
 Enquanto o DSH está oculto, **Escape** traz a interface de volta.
 
@@ -65,6 +65,8 @@ Cada sessão pode ter um flutuante. Cada flutuante ganha uma linha na barra late
 
 A linha **Mover a conversa para aqui** da própria barra lateral direita entrega o separador à barra lateral direita do DSH; arrastar já não ancora, porque a coluna direita só é desenhada enquanto a conversa ocupa a coluna principal. O tipo de separador é registado com `keepMounted`, pelo que mudar para outro separador da barra direita deixa a conversa no corpo do seu próprio separador. A coluna segue o corpo retido que estiver no ecrã enquanto a sua sessão está ativa; para qualquer outra sessão, a coluna central volta a ser o lugar.
 
+Fechar a barra lateral direita enquanto a conversa está ancorada ali dá a essa sessão uma linha na barra lateral **esquerda**: a página, a sua faixa de separadores e a conversa foram todas para dentro da barra que fechou. A linha mantém-se enquanto trabalha noutra sessão — cada sessão guarda a sua própria barra direita. Clicar na linha seleciona a sessão ancorada e **expande** a sua barra lateral direita. Nunca alterna — uma barra já aberta continua aberta.
+
 ## Rascunho e compositor
 
 Uma sessão tem uma única estrutura de entrada e um único editor, e o editor só pode estar numa raiz DOM de cada vez. Quando a conversa se move entre a coluna central, uma janela e uma página da barra lateral direita, o plugin volta a ligar o editor ao compositor no ecrã e repõe o escritor de rascunhos num espaço vazio. O rascunho que vê é o rascunho que é enviado.
@@ -82,7 +84,7 @@ Cada frame de animação faz, no máximo, uma medição de layout. As três faix
 - Uma janela cuja sessão não está ativa mostra uma **transcrição só de leitura**: sem separadores View, sem compositor. Mude-a para a sessão ativa para escrever.
 - O flutuante ativo mantém uma conversa local completa enquanto uma página que não é de conversa está aberta, mas essa página fica **atrás da janela**. O flutuante não encolhe para uma barra lateral nem se ancora automaticamente.
 - O flutuante pertence à sessão que o abriu. Mudar de sessão entrega a conversa à coluna central da nova sessão ou ao flutuante dela; voltar atrás traz o flutuante antigo de volta.
-- Reiniciar o DSH limpa os flutuantes e as linhas da barra de tarefas. A conversa volta para a coluna central.
+- Reiniciar o DSH limpa todos os efeitos do flutuante: janelas, linhas da barra de tarefas, posições das janelas, estado minimizado e ancoragens na barra lateral direita. A conversa volta para a coluna central, e selecionar a sessão mais tarde não traz de volta a última disposição.
 - A reparação do compositor usa algumas formas internas do DSH (o editor por trás da caixa do compositor, a estrutura de entrada da conversa e o seu espaço de rascunho). Uma versão futura do DSH que as renomeie degrada para o comportamento antigo em vez de falhar.
 
 ## Instalação
@@ -91,18 +93,18 @@ Requer DSH **>= 0.2.2-rc.1**.
 
 ### A partir do npm
 
-    npm i dsh-conversation-float@0.3.0
+    npm i dsh-conversation-float@0.3.3
 
 Depois registe-o no **`package.json` do perfil** — ambos os passos são necessários:
 
-1. adicione `"dsh-conversation-float": "^0.3.0"` a `dependencies`;
+1. adicione `"dsh-conversation-float": "^0.3.3"` a `dependencies`;
 2. adicione `"dsh-conversation-float"` à lista `dsh.profile.bundles` do perfil.
 
 Apenas um bundle registado aparece na lista de plugins e pode ser alternado.
 
 ### A partir de um tarball
 
-    dsh plugin add <path-to>/dsh-conversation-float-0.3.0.tgz
+    dsh plugin add <path-to>/dsh-conversation-float-0.3.3.tgz
 
 Ou coloque o tarball no perfil e use uma dependência `file:`, depois adicione o nome à lista de bundles.
 

@@ -24,9 +24,9 @@ Derselbe Knopf durchläuft drei Zustände:
 2. die DSH-Oberfläche ausblenden und nur das Float stehen lassen;
 3. die DSH-Oberfläche wieder anzeigen.
 
-Das Schließen des Floats, sein Minimieren in die linke Seitenleiste oder sein Andocken in die rechte Seitenleiste stellt die Anordnung der Seitenleisten wieder her, die beim Öffnen des Floats festgehalten wurde. Die Momentaufnahme wird einmal erstellt und nicht überschrieben, solange das Fenster offen ist. Änderungen, die du während der Öffnung an den Seitenleisten vornimmst, werden nicht mitverfolgt.
+Das Schließen des Floats oder sein Minimieren in die linke Seitenleiste lässt die Seitenleisten, wo sie sind. Sie bleiben genau so, wie du sie verlassen hast, und Änderungen, die du bei offenem Float vornimmst, gelten auch für die Anordnung nach dem Schließen: Das Plugin speichert keine Momentaufnahme der Seitenleisten und stellt keine wieder her. Das Andocken ist anders — die Konversation wird zu einer Seite der rechten Seitenleiste von DSH, und DSH verwaltet diese Leiste von da an.
 
-Die **—**-Schaltfläche des Fensters minimiert es: Das Fenster verschwindet, seine Taskleisten-Zeile in der linken Seitenleiste bleibt jedoch bestehen. Klicke auf diese Zeile, um es zurückzuholen. Die **✕**-Schaltfläche schließt es endgültig: Fenster und Zeile verschwinden, und die Konversation kehrt in die mittlere Spalte zurück.
+Die **—**-Schaltfläche des Fensters minimiert es: Das Fenster verschwindet, seine Taskleisten-Zeile in der linken Seitenleiste bleibt jedoch bestehen. Klicke auf diese Zeile, um es zurückzuholen. Wenn das Float das Einzige auf dem Bildschirm war, holt **—** auch die DSH-Oberfläche zurück und legt beide Seitenleisten weg, sodass das Minimieren nie eine leere Seite hinterlässt. Die **✕**-Schaltfläche schließt es endgültig: Fenster und Zeile verschwinden, und die Konversation kehrt in die mittlere Spalte zurück.
 
 Solange DSH ausgeblendet ist, holt **Escape** die Oberfläche zurück.
 
@@ -65,6 +65,8 @@ Jede Session kann ein Float haben. Jedes Float erhält eine Zeile in der linken 
 
 Die Zeile **Konversation hierher verschieben** in der rechten Seitenleiste selbst übergibt den Tab an die rechte Seitenleiste von DSH; Ziehen dockt nie an, weil die rechte Spalte nur gezeichnet wird, solange die Konversation die Hauptspalte füllt. Der Tab-Typ ist mit `keepMounted` registriert, sodass der Wechsel zu einem anderen Tab der rechten Seitenleiste die Konversation in ihrem eigenen Tab-Body belässt. Die Spalte folgt dem jeweils angezeigten beibehaltenen Body, solange ihre Session läuft; bei jeder anderen Session ist die mittlere Spalte wieder der Platz.
 
+Wenn du die rechte Seitenleiste zusammenklappst, während die Konversation dort angedockt ist, erhält diese Session eine Zeile in der **linken** Seitenleiste: Die Seite, ihr Tab-Streifen und die Konversation sind alle in der eingeklappten Leiste verschwunden. Die Zeile bleibt, während du in einer anderen Session arbeitest — jede Session behält ihre eigene rechte Leiste. Ein Klick auf die Zeile wählt die angedockte Session aus und **klappt** ihre rechte Seitenleiste **auf**. Sie schaltet nie um — eine bereits offene Leiste bleibt offen.
+
 ## Entwurf und Composer
 
 Eine Session hat eine Eingabehülle und einen Editor, und der Editor kann immer nur an einem DOM-Root gleichzeitig hängen. Wenn die Konversation zwischen der mittleren Spalte, einem Fenster und einer Seite der rechten Seitenleiste wechselt, hängt das Plugin den Editor erneut an den Composer auf dem Bildschirm und setzt den Entwurfsschreiber in einen leeren Slot zurück. Der Entwurf, den du siehst, ist der Entwurf, der gesendet wird.
@@ -82,7 +84,7 @@ Jeder Animationsframe führt höchstens eine Layout-Messung aus. Die drei Ablage
 - Ein Fenster, dessen Session nicht läuft, zeigt ein **schreibgeschütztes Transkript**: keine View-Tabs, keinen Composer. Wechsle es zur laufenden Session, um tippen zu können.
 - Das laufende Float behält eine vollständige lokale Konversation, während eine Seite außerhalb der Konversation geöffnet ist, aber diese Seite liegt **hinter dem Fenster**. Das Float schrumpft nicht zu einer Seitenleiste und dockt sich nicht von selbst an.
 - Das Float gehört zu der Session, die es geöffnet hat. Ein Session-Wechsel übergibt die Konversation an die mittlere Spalte der neuen Session oder an deren eigenes Float; beim Zurückwechseln kommt das alte Float zurück.
-- Ein Neustart von DSH löscht Floats und Taskleisten-Zeilen. Die Konversation kehrt in die mittlere Spalte zurück.
+- Ein Neustart von DSH löscht jeden Float-Effekt: Fenster, Taskleisten-Zeilen, Fensterpositionen, minimierten Zustand und Andockungen an der rechten Seitenleiste. Die Konversation kehrt in die mittlere Spalte zurück, und die spätere Auswahl der Session bringt die letzte Anordnung nicht zurück.
 - Die Composer-Reparatur nutzt einige DSH-interne Formen (der Editor hinter der Composer-Box, die Konversationseingabehülle und ihr Entwurfs-Slot). Eine künftige DSH-Version, die sie umbenennt, degradiert zum alten Verhalten statt abzustürzen.
 
 ## Installation
@@ -91,18 +93,18 @@ Erfordert DSH **>= 0.2.2-rc.1**.
 
 ### Aus npm
 
-    npm i dsh-conversation-float@0.3.0
+    npm i dsh-conversation-float@0.3.3
 
 Registriere es danach im **`package.json` des Profils** – beide Schritte sind erforderlich:
 
-1. füge `"dsh-conversation-float": "^0.3.0"` zu `dependencies` hinzu;
+1. füge `"dsh-conversation-float": "^0.3.3"` zu `dependencies` hinzu;
 2. füge `"dsh-conversation-float"` zur Liste `dsh.profile.bundles` des Profils hinzu.
 
 Nur ein registriertes Bundle erscheint in der Plugin-Liste und lässt sich umschalten.
 
 ### Aus einem Tarball
 
-    dsh plugin add <path-to>/dsh-conversation-float-0.3.0.tgz
+    dsh plugin add <path-to>/dsh-conversation-float-0.3.3.tgz
 
 Oder lege den Tarball im Profil ab und verwende eine `file:`-Abhängigkeit, dann füge den Namen zur Bundle-Liste hinzu.
 

@@ -54,6 +54,12 @@ window.__ModuleLoader__.load({
       }
     })()
     const MenuItemButton = primitives?.MenuItemButton ?? null
+    /**
+     * DSH's own right-sidebar glyph. Its expand and collapse controls use the
+     * panel-left outline mirrored, so a rescue row wearing the same icon reads
+     * as "this Conversation is behind the right bar", not as a second window.
+     */
+    const PanelLeftIcon = primitives?.IconPanelLeftOutlineRegular ?? null
 
     /**
      * Copy for every locale DSH ships. The word for the Conversation is read
@@ -203,6 +209,10 @@ window.__ModuleLoader__.load({
     const ANCHOR_ATTR = 'data-dsh-conversation-float-anchor'
     /** Set on a taskbar row's button, with the Session its window shows. */
     const ROW_MARK_ATTR = 'data-dsh-conversation-float-row'
+    /** Set on a rescue row's button: the Session docked in a railed right bar. */
+    const RESCUE_ATTR = 'data-dsh-conversation-float-rescue'
+    /** The left row a docked Conversation gets while the right bar is collapsed. */
+    const RESCUE_ID = 'conversation-rescue:'
     const CHAT_ID = 'conversation-float-panel'
     const CHAT_KIND = 'conversation-float-panel'
     /** A resource address our own tab type claims; the panel is opened by it. */
@@ -352,6 +362,9 @@ window.__ModuleLoader__.load({
           }
         }
         refreshSwitchChips()
+        // A pass may have moved the Conversation into or out of a railed right
+        // bar: the left rescue row follows the column, not a timer.
+        scheduleRescueSync()
         // The transcript's height is a layout fact: refresh the float's own
         // scroll lane here, where the composer has already settled.
         for (const win of windows.values()) syncScrollbar(win)
@@ -364,8 +377,6 @@ window.__ModuleLoader__.load({
     let pendingChromeless = false
     /** The last sane band geometry, kept for when the columns are hidden. */
     let lastBand = null
-    /** Sidebar state captured when the float opened; restored when it closes. */
-    let savedChrome = null
     /**
      * A retry of the sidebar arrangement, cancelable by the user's own hand.
      *
@@ -374,14 +385,10 @@ window.__ModuleLoader__.load({
      * never kept. A hand on the sidebars now ends the retry directly.
      */
     let chromeApplyStop = null
-    /** Set while docking to the right sidebar: the column is not going home. */
-    let dockingRight = false
     /** Set when a minimise is waiting for the float that carries the column. */
     let pendingMinimise = false
     /** The Session list projection, when the Client exposes it. */
     let sessions = null
-    /** Set while the float is being reopened from the drawer. */
-    let suspendRestore = false
     /** The drop preview overlay, created on demand. */
     let preview = null
 
@@ -581,10 +588,6 @@ window.__ModuleLoader__.load({
       noteColumnMoved()
       const ownPanel = floatPanel()
       if (ownPanel !== null) ownPanel.setAttribute(OWN_FLOAT_ATTR, '')
-
-      // A host has taken the column, so a docking that was waiting for its tab
-      // has arrived: the restore guard must not outlive it.
-      dockingRight = false
 
       // The left-hand action asked for the conversation while no float existed.
       // The body is mounted in a layout effect — before paint — so minimising
@@ -881,27 +884,16 @@ window.__ModuleLoader__.load({
       } catch { /* no window yet */ }
     }
 
-    function detachColumn(keepChrome = false) {
+    function detachColumn() {
       const column = movedColumn
       const home = movedFrom
       if (column !== null) column.removeAttribute(COLUMN_ATTR)
       movedColumn = null
       movedFrom = null
       notifyState()
-      // Closing is the plugin's doing, even when a click on the panel's own
-      // close button started it. Nothing has to be suppressed for that: the
-      // restore below compares against a snapshot taken before the float
-      // opened, so a re-rail cannot be mistaken for the user's arrangement.
       for (const el of document.querySelectorAll(`[${OWN_FLOAT_ATTR}]`)) el.removeAttribute(OWN_FLOAT_ATTR)
       // The float is leaving the screen: the rest of DSH has to come back.
       if (chromeless) setChromeless(false)
-      // A float that goes home hands the sidebars back as they were — but only
-      // when it really goes home. Moving the live column between hosts (back
-      // out of the left drawer, a remounted float body) also detaches it for
-      // a frame; restoring there would collapse the sidebars under a float
-      // that is still on screen.
-      if (!keepChrome && !dockingRight && !suspendRestore) scheduleRestoreChrome()
-      dockingRight = false
       if (column === null) return
       noteColumnMoved()
       column.style.width = ''
@@ -1357,39 +1349,18 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * Bring the rest of DSH back. Hiding the columns lets DSH re-rail the left
-     * sidebar, so the window used to come back as "only the right column": a
-     * reveal opens the drawer again, the same way opening the float does.
+     * Bring the rest of DSH back after the float hid it. The sidebars are left
+     * exactly as the user last had them: this plugin no longer puts a captured
+     * arrangement back.
      */
-    function revealChrome(forceDrawer = false) {
+    function revealChrome() {
       setChromeless(false)
-      // The columns are opened by the plugin, and a hand on them ends any retry
-      // this pass started (see the pointerdown tracker in apply()), so the
-      // user's own first click is never swallowed by a settle window.
-      // Back to the arrangement the window had: whatever the user last left the
-      // sidebars in, or the pair the float found. Never a blanket "both open" —
-      // that would undo a sidebar the user closed on purpose.
-      const base = restoreTarget()
-      // Stowing the float needs its drawer row on screen, whatever the target.
-      // The forced drawer is folded into the target itself: a separate toggle
-      // would be undone by the retry pass that follows it.
-      const target = base === null ? null : forceDrawer ? { ...base, leftCollapsed: false } : base
-      if (target !== null) {
-        applyChromeTarget(target)
-        return
-      }
-      if (!forceDrawer) return
-      try {
-        if (leftCollapsed()) layout?.toggleSidebar?.()
-      } catch (error) {
-        report('[conversation-float] could not expand the left sidebar:', error)
-      }
     }
 
     /**
-     * Match the sidebars to the snapshot, and report whether they already do.
+     * Match the sidebars to a target, and report whether they already do.
      * Right goes first because opening the left drawer rails the right column
-     * on a narrow window; doing the left last leaves the pair the snapshot
+     * on a narrow window; doing the left last leaves the pair the target
      * asked for.
      */
     function applyChromeSnapshot(saved) {
@@ -1450,42 +1421,6 @@ window.__ModuleLoader__.load({
       return { leftCollapsed: leftCollapsed(), rightExpanded: rightExpanded() }
     }
 
-    /**
-     * Remember the sidebars as they were before the float forced them open.
-     * The capture happens once, before the plugin touches anything, and is
-     * never refreshed while the float is up: a later sample would record the
-     * forced state instead, and then every close would look like the user's
-     * choice and nothing would ever be restored.
-     */
-    function saveChromeState() {
-      if (savedChrome !== null) return
-      savedChrome = chromeNow()
-    }
-
-    /**
-     * A detach is not a close until the float is really gone. The drawer row
-     * re-hosts the live column and a remounted body re-attaches it, and both
-     * detach it for a frame; the chrome is restored only when nothing took the
-     * column back and no panel is left to finish tearing down.
-     */
-    function scheduleRestoreChrome(depth = 0) {
-      window.requestAnimationFrame(() => {
-        // A host took the column back: the float is still open, not closed.
-        if (movedColumn !== null) return
-        // The panel is still on its way out; give it a few frames.
-        if (floatPanel() !== null) {
-          if (depth < 12) scheduleRestoreChrome(depth + 1)
-          return
-        }
-        restoreChrome()
-      })
-    }
-
-    /** The pair a reveal or a close puts back: the snapshot taken on open. */
-    function restoreTarget() {
-      return savedChrome
-    }
-
     /** Match the sidebars to a target, retrying while the dock kit settles. */
     function applyChromeTarget(target) {
       // A toggle the dock kit queued needs a commit to land, so a retry fired
@@ -1524,13 +1459,6 @@ window.__ModuleLoader__.load({
       return rightOk && leftOk
     }
 
-    function restoreChrome() {
-      const target = restoreTarget()
-      savedChrome = null
-      if (target === null) return
-      applyChromeTarget(target)
-    }
-
     /** Open (or focus) the float at the dock kit's own default seat. */
     /**
      * Give this Conversation a window.
@@ -1543,7 +1471,7 @@ window.__ModuleLoader__.load({
     function openFloatAtDefault() {
       const sessionId = liveSession()
       if (sessionId === null) return
-      saveChromeState()
+      invokedThisRun.add(sessionId)
       if (tabIdFor(sessionId) !== null) {
         // The tab exists. Floating it is the SAME tab moving, never a second
         // one: a docked page is floated through the dock kit's own intent, and
@@ -1871,16 +1799,12 @@ window.__ModuleLoader__.load({
       // dock asked for from a page lands in the centre instead.
       if (zone === 'right' && mainPanelOpen()) zone = 'centre'
       if (zone === 'right') {
-        dockingRight = true
-        // The float leaves as an ordinary right-sidebar tab. The sidebar
-        // snapshot belonged to the float: keeping it would let a close of that
-        // tab — possibly hours later — move the sidebars back in time.
-        savedChrome = null
         // Our window and the right-sidebar page are the same tab: the window
         // goes first, or it would outlive the page it was showing and sit there
         // blank while the tab moves underneath it.
         const shown = liveSession()
         if (shown !== null) {
+          invokedThisRun.add(shown)
           // A re-hosted body keeps its React tree and loses the column's
           // bookkeeping with it; closing the tab first gives the page a fresh
           // body that attaches the column again.
@@ -2205,19 +2129,22 @@ window.__ModuleLoader__.load({
     const WINDOW_SCROLLBAR_THUMB_ATTR = 'data-dsh-conversation-float-window-scrollbar-thumb'
     const WINDOW_TITLE_ATTR = 'data-dsh-conversation-float-window-title'
     const WINDOW_HIDE_PANE_ATTR = 'data-dsh-conversation-float-hide-pane'
+    /**
+     * The key an older build used for a stored window rectangle.
+     *
+     * Nothing writes it any more: a float effect lives for the run that made it
+     * and is not restored from a previous one. The prefix is kept only so the
+     * startup pass can clear what earlier builds left behind.
+     */
     const WINDOW_KEY = 'dsh-conversation-float.window.'
     /**
-     * The generation of a stored window rectangle.
+     * sessionId -> the rectangle the user dragged out in THIS run.
      *
-     * A stored rect is either a size the user dragged out or the default that was
-     * in force the first time that Session's window opened. When the default
-     * changes, an old record is not a choice — it is the previous default, and
-     * honouring it hides the new size for every Session that was ever opened.
-     * The stamp tells the two apart: a record from an older build is ignored
-     * once, so the first open after an upgrade takes the new default, and every
-     * size the user drags out from then on is kept exactly as before.
+     * Kept in memory on purpose. A window position is part of the float, and a
+     * float is a temporary arrangement: opening DSH again starts with none, so
+     * nothing from the last run may come back — not the window, not its place.
      */
-    const WINDOW_RECT_VERSION = 2
+    const windowRects = new Map()
     /**
      * One per-Session content epoch.
      *
@@ -2250,6 +2177,16 @@ window.__ModuleLoader__.load({
     /** sessionId -> { el, body, title, header, resizer, rect } */
     const windows = new Map()
     /**
+     * Sessions whose float the user asked for in THIS run.
+     *
+     * DSH persists each Session's right sidebar to localStorage and restores it
+     * on start. Our docked tab travels with that snapshot, so it can mount again
+     * in a run that never opened it. Such a body is not a float the user asked
+     * for: it closes its own tab before it can move the Conversation into a
+     * hidden page, which is how "the last float came back on click" is fixed.
+     */
+    const invokedThisRun = new Set()
+    /**
      * The band the float windows live in.
      *
      * The band has to sit between two things measured in DSH's own stylesheets:
@@ -2266,25 +2203,30 @@ window.__ModuleLoader__.load({
     const WINDOW_Z_TOP = 900
 
     function readWindowRect(sessionId) {
-      try {
-        const raw = window.localStorage.getItem(WINDOW_KEY + sessionId)
-        if (raw === null) return null
-        const r = JSON.parse(raw)
-        if (!r || typeof r.x !== 'number' || typeof r.y !== 'number' || typeof r.width !== 'number' || typeof r.height !== 'number') return null
-        // A rect written by an older build: the default it was sized against is
-        // not the default any more, so it is not a size anybody chose.
-        if (r.v !== WINDOW_RECT_VERSION) return null
-        return r
-      } catch {
-        return null
-      }
+      const rect = windowRects.get(sessionId)
+      if (rect === undefined) return null
+      return { ...rect }
     }
 
     function writeWindowRect(sessionId, rect) {
+      windowRects.set(sessionId, { ...rect })
+      capSessionMap(windowRects, 64)
+    }
+
+    /**
+     * Drop every rectangle an earlier build stored before rectangles became
+     * per-run. Left in place, those records would be the only float state that
+     * outlived a restart; the startup pass removes them once.
+     */
+    function clearStoredWindowRects() {
       try {
-        window.localStorage.setItem(WINDOW_KEY + sessionId, JSON.stringify({ ...rect, v: WINDOW_RECT_VERSION }))
+        const store = window.localStorage
+        for (let index = store.length - 1; index >= 0; index -= 1) {
+          const key = store.key(index)
+          if (key !== null && key.startsWith(WINDOW_KEY)) store.removeItem(key)
+        }
       } catch {
-        /* a full quota must not break the float */
+        /* storage may be unavailable; nothing to clear then */
       }
     }
 
@@ -2635,7 +2577,7 @@ window.__ModuleLoader__.load({
       // which travels with the column, is the only copy of that switch.
       const chip = switchChip(() => switchToWindow(sessionId))
       header.appendChild(chip)
-      header.appendChild(windowButton(t('minimize'), '—', () => hideWindow(sessionId)))
+      header.appendChild(windowButton(t('minimize'), '—', () => minimiseWindow(sessionId)))
       header.appendChild(windowButton(t('close'), '✕', () => closeWindow(sessionId)))
       const scrollbar = document.createElement('div')
       scrollbar.setAttribute(WINDOW_SCROLLBAR_ATTR, '')
@@ -2745,9 +2687,12 @@ window.__ModuleLoader__.load({
      * in the same tick: `openSession` runs its `selectPanel(null)` synchronously,
      * and no React render can happen between two writes of one JavaScript task,
      * so the slot never actually empties and the page never unmounts.
+     *
+     * A rescue row is the exception: its whole promise is "take me back to that
+     * Conversation", so it passes `keepPage = false` and lets the page close.
      */
-    function switchToWindow(sessionId) {
-      const page = mainPanelOpen() ? currentPanel() : null
+    function switchToWindow(sessionId, keepPage = true) {
+      const page = keepPage && mainPanelOpen() ? currentPanel() : null
       let switched = false
       let threw = false
       try {
@@ -2818,8 +2763,45 @@ window.__ModuleLoader__.load({
       bumpContentEpoch(sessionId)
       // The body mounts with the window: one frame later is when it can report
       // how tall the transcript really is.
-      requestAnimationFrame(() => syncScrollbar(win))
+      requestAnimationFrame(() => {
+        syncScrollbar(win)
+        scheduleRescueSync()
+      })
       return win
+    }
+
+    /**
+     * The title bar's dash: put this window away.
+     *
+     * A window that had hidden the rest of DSH left the screen behind nothing
+     * when it went away — a blank page with no key but Escape. So the dash also
+     * ends the hidden arrangement: the interface comes back and both bars are
+     * put away, which leaves the left taskbar row as the way to the window.
+     */
+    function minimiseWindow(sessionId) {
+      // "Alone" is the state the blank screen comes from: the interface is
+      // hidden AND this was the last window on it. With another window still up
+      // there is something to see, and revealing DSH would undo a choice the
+      // hand did not make.
+      let another = false
+      for (const [id, win] of windows) {
+        if (id === sessionId || win.el.hidden) continue
+        another = true
+        break
+      }
+      const wasAlone = chromeless && !another
+      hideWindow(sessionId)
+      if (!wasAlone) {
+        notifyState()
+        return
+      }
+      setChromeless(false)
+      // A window that was the only thing on screen leaves nothing behind: the
+      // interface is back and both bars are put away, so the taskbar row is the
+      // way in. This is a fixed arrangement the hand asked for, not a captured
+      // one.
+      applyChromeTarget({ leftCollapsed: true, rightExpanded: false })
+      notifyState()
     }
 
     function hideWindow(sessionId) {
@@ -2864,6 +2846,7 @@ window.__ModuleLoader__.load({
       win.el.remove()
       queueMicrotask(syncTaskbar)
       refreshSwitchChips()
+      scheduleRescueSync()
     }
 
     /**
@@ -2952,6 +2935,211 @@ window.__ModuleLoader__.load({
       }
     }
 
+    /* ------------------------------------- the collapsed right bar's way back */
+
+    /**
+     * DSH stores each Session's right-sidebar surface under this prefix.
+     *
+     * A Session's panel is drawn only while that Session is on screen, so from
+     * another Session the DOM cannot answer "is that Session's bar railed?".
+     * The stored surface carries exactly that: the tabs with their kind, which
+     * pane hosts them (dock or float), and that Session's own `expanded` flag.
+     */
+    const SIDEBAR_SURFACE_KEY = 'dsh.sidebar-right.v1.'
+
+    /** sessionId -> the left row that recalls a docked page while its right bar is railed. */
+    const rescueRows = new Map()
+    /** Sessions whose restored tab this run has already asked to close. */
+    const restoredCleared = new Set()
+    /** Set while a rescue-row sync is already waiting for the next frame. */
+    let rescueSyncQueued = false
+    /** Set once this plugin instance is gone: a queued sync must not register anew. */
+    let rescueSyncOff = false
+
+    function scheduleRescueSync() {
+      if (rescueSyncQueued || rescueSyncOff) return
+      rescueSyncQueued = true
+      window.requestAnimationFrame(() => {
+        rescueSyncQueued = false
+        if (rescueSyncOff) return
+        try { syncRescueRows() } catch (error) { report('[conversation-float] rescue rows failed:', error) }
+      })
+    }
+
+    /** One Session's stored right-sidebar layout, or null when it has none. */
+    function storedSidebarLayout(sessionId) {
+      try {
+        const raw = window.localStorage.getItem(SIDEBAR_SURFACE_KEY + sessionId)
+        if (raw === null) return null
+        const saved = JSON.parse(raw)?.bySession?.[sessionId]
+        if (saved === null || saved === undefined) return null
+        return typeof saved.layout === 'object' && saved.layout !== null ? saved.layout : null
+      } catch (error) {
+        return null
+      }
+    }
+
+    /** Whether a stored surface holds OUR tab as a docked page. */
+    function storedDockHoldsOurs(layout) {
+      if (layout === null || typeof layout !== 'object') return false
+      const tabs = layout.tabs
+      if (tabs === null || tabs === undefined || typeof tabs !== 'object') return false
+      let ours = null
+      for (const tabId of Object.keys(tabs)) {
+        if (tabs[tabId]?.kind === CHAT_KIND) { ours = tabId; break }
+      }
+      if (ours === null) return false
+      const nodes = layout.nodes
+      if (nodes === null || nodes === undefined || typeof nodes !== 'object') return false
+      for (const nodeId of Object.keys(nodes)) {
+        const node = nodes[nodeId]
+        if (node === null || node === undefined || node.kind !== 'pane') continue
+        if (node.host !== 'dock') continue
+        if (!Array.isArray(node.tabs)) continue
+        if (node.tabs.includes(ours)) return true
+      }
+      return false
+    }
+
+    /**
+     * Sessions whose docked Conversation this run put in a railed right bar.
+     *
+     * The run gate is the whole of "no float outlives a restart": a dock carried
+     * in DSH's own snapshot from an earlier run is not this run's arrangement,
+     * even though it is still stored.
+     *
+     * A page owns the main slot without touching any Session's stored right
+     * bar, so a railed dock behind a page is still a railed dock: the row stays
+     * on screen there, or the page would hide the only way back to it.
+     */
+    function storedRaisedDocks() {
+      const out = []
+      try {
+        const store = window.localStorage
+        for (let index = 0; index < store.length; index += 1) {
+          const key = store.key(index)
+          if (key === null || !key.startsWith(SIDEBAR_SURFACE_KEY)) continue
+          const sessionId = key.slice(SIDEBAR_SURFACE_KEY.length)
+          if (sessionId === '' || windows.has(sessionId)) continue
+          if (!invokedThisRun.has(sessionId)) continue
+          const layout = storedSidebarLayout(sessionId)
+          if (layout === null || layout.expanded === true) continue
+          if (!storedDockHoldsOurs(layout)) continue
+          out.push(sessionId)
+        }
+      } catch (error) {
+        report('[conversation-float] could not read the stored right sidebar:', error)
+      }
+      return out
+    }
+
+    /**
+     * Close a tab DSH restored from a previous run, before its page can take the
+     * Conversation. Only the Session on screen has a mounted surface to close in.
+     */
+    function clearRestoredDock(sessionId) {
+      if (sessionId === null || invokedThisRun.has(sessionId)) return
+      if (restoredCleared.has(sessionId)) return
+      if (tabIdFor(sessionId) === null) return
+      restoredCleared.add(sessionId)
+      queueMicrotask(() => {
+        try {
+          closeTabFor(sessionId)
+        } catch (error) {
+          report('[conversation-float] could not clear a restored tab:', error)
+        }
+      })
+    }
+
+    /**
+     * Keep one left-sidebar row per docked Conversation whose own right bar is
+     * railed. The row is the only key such a page has: collapsing the bar hides
+     * the tab strip, the page and the Conversation with it — and the panel is
+     * not even drawn once another Session takes the screen, or once a page
+     * outside the conversation suppresses the right column. The row stays.
+     */
+    function syncRescueRows() {
+      if (ctxRef === null) return
+      clearRestoredDock(liveSession())
+      const wanted = new Map()
+      for (const sessionId of storedRaisedDocks()) {
+        wanted.set(sessionId, sessionTitle(sessionId) ?? t('floatTitle'))
+      }
+      for (const [sessionId, entry] of [...rescueRows]) {
+        if (wanted.get(sessionId) === entry.label) continue
+        rescueRows.delete(sessionId)
+        try { entry.dispose() } catch { /* the slot may be gone */ }
+      }
+      for (const [sessionId, label] of wanted) {
+        if (rescueRows.has(sessionId)) continue
+        try {
+          const dispose = ctxRef.slots.register(
+            { name: 'sidebar.panellist', id: RESCUE_ID + sessionId, order: 21, label: () => label },
+            makeRescueIcon(sessionId),
+          )
+          rescueRows.set(sessionId, { label, dispose })
+        } catch (error) {
+          report('[conversation-float] could not register the rescue row:', error)
+        }
+      }
+    }
+
+    /**
+     * Bring one Session's railed right bar back onto the screen, EXPANDING it.
+     *
+     * The row's promise is "switch to this Conversation and show it", not "flip
+     * the bar": a bar that is already expanded must not collapse under a press
+     * that was meant to reveal the Conversation.
+     */
+    function expandBarFor(sessionId) {
+      const layout = storedSidebarLayout(sessionId)
+      if (layout !== null && layout.expanded === true) return
+      // The expand control rides the Conversation header of the Session on
+      // screen; after the switch it belongs to this Session.
+      const expand = document.querySelector('[data-sidebar-right-expand]')
+      if (expand instanceof HTMLElement) {
+        try { expand.click(); return } catch { /* the button may be mid-swap */ }
+      }
+      // No header control (the Conversation header is not drawn): only this
+      // Session's own railed panel may open, never a bar that is already open.
+      const panel = document.querySelector(`[data-sidebar-right-session="${sessionId}"][data-sidebar-right-panel]`)
+      if (panel === null || panel.getAttribute('data-sidebar-right-open') !== null) return
+      try {
+        sidebarRight?.toggleExpanded?.()
+      } catch (error) {
+        report('[conversation-float] could not expand the right sidebar:', error)
+      }
+    }
+
+    /**
+     * The left rescue row's press: that Session on screen, its right bar open.
+     *
+     * The expand control belongs to whichever Conversation header is on screen,
+     * so it has to wait for the switch to land — firing it before the commit
+     * would expand the previous Session's bar, or skip this one.
+     */
+    function rescueDocked(sessionId) {
+      // Pressed from a page, the row means "take me back to that Conversation":
+      // the page has to give way for the dock to be shown. The ordinary switch
+      // keeps the page; this is the one exception.
+      switchToWindow(sessionId, false)
+      untilFrame(
+        () => {
+          const column = findColumn()
+          return column !== null && columnSession(column) === sessionId
+        },
+        () => {
+          expandBarFor(sessionId)
+          scheduleRescueSync()
+        },
+        2000,
+        () => {
+          expandBarFor(sessionId)
+          scheduleRescueSync()
+        },
+      )
+    }
+
     /**
      * A taskbar row is DSH's own main-panel button: selecting it replaces the
      * central entry, which would take a plugin or automation page away. When a
@@ -2959,10 +3147,20 @@ window.__ModuleLoader__.load({
      * the page must stay where it is.
      */
     function taskbarRowPress(event) {
+      // Any press may have railed or unrailed the right bar: a cheap check that
+      // follows the click is what keeps the rescue row in step with the bar.
+      scheduleRescueSync()
       const target = event.target
       if (!(target instanceof Element)) return
-      const row = target.closest(`button[${ROW_MARK_ATTR}]`)
+      const row = target.closest(`button[${ROW_MARK_ATTR}], button[${RESCUE_ATTR}]`)
       if (row === null) return
+      const rescueId = row.getAttribute(RESCUE_ATTR)
+      if (rescueId !== null && rescueId !== '') {
+        event.preventDefault()
+        event.stopPropagation()
+        rescueDocked(rescueId)
+        return
+      }
       const sessionId = row.getAttribute(ROW_MARK_ATTR)
       if (sessionId === null || sessionId === '') return
       event.preventDefault()
@@ -3025,6 +3223,11 @@ window.__ModuleLoader__.load({
 .dsw-menu-row:hover { background: var(--dsw-alias-bg-layer-2); }
 .dsw-menu-row:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: -2px; }
 .dsw-icon:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
+/* The rescue row wears DSH's right-panel glyph, mirrored exactly like the
+   right sidebar's own expand/collapse controls. */
+[data-dsh-conversation-float-rescue][data-dsh-conversation-float-rescue-icon="panel"] svg {
+  transform: scaleX(-1);
+}
 .dsw-host {
   position: relative;
   display: flex; flex-direction: column;
@@ -3211,6 +3414,32 @@ window.__ModuleLoader__.load({
     }
 
     /**
+     * The glyph of a rescue row.
+     *
+     * DSH's own right-sidebar glyph, not our window: the header's expand
+     * control uses the panel-left outline mirrored, so the row matches the
+     * control it stands in for. A host without primitives falls back to the
+     * window glyph, and the stylesheet mirrors only the real one.
+     */
+    function makeRescueIcon(sessionId) {
+      return function RescueIcon({ size = 16 }) {
+        const ref = React.useRef(null)
+        React.useLayoutEffect(() => {
+          const icon = ref.current
+          const row = icon === null ? null : icon.closest('button')
+          if (row !== null) {
+            row.setAttribute(RESCUE_ATTR, sessionId)
+            // Lets a probe — and the mirror rule below — tell DSH's glyph
+            // apart from the fallback a host without primitives gets.
+            row.setAttribute('data-dsh-conversation-float-rescue-icon', PanelLeftIcon === null ? 'window' : 'panel')
+          }
+        })
+        const glyph = PanelLeftIcon === null ? h(Icon, { name: 'window', size }) : h(PanelLeftIcon, { size })
+        return h('span', { ref, style: { display: 'contents' } }, glyph)
+      }
+    }
+
+    /**
      * The floating tab's body.
      *
      * ONE Conversation has ONE view. Its draft writer is a single slot
@@ -3266,6 +3495,8 @@ window.__ModuleLoader__.load({
         sessionRef.current = sessionId
         let disposed = false
         let seenPane = null
+        /** Set once this body has asked for its own tab to be closed. */
+        let closing = false
         const onEpoch = (id) => {
           if (id === sessionRef.current) setEpoch((value) => value + 1)
         }
@@ -3279,6 +3510,23 @@ window.__ModuleLoader__.load({
           if (disposed) return
           const el = host.current
           if (el === null) return
+          // DSH restores a Session's right sidebar from localStorage, and our
+          // docked tab is part of that snapshot. A body mounting in a run that
+          // never asked for this float is the previous run's arrangement coming
+          // back; closing the tab is what keeps it from outliving a restart.
+          if (!closing && sessionId !== null && !invokedThisRun.has(sessionId) && tabIdFor(sessionId) !== null) {
+            closing = true
+            // Deferred out of the commit that is mounting this body: a store
+            // write here would unmount the tab from inside its own layout pass.
+            queueMicrotask(() => {
+              try {
+                closeTabFor(sessionId)
+              } catch (error) {
+                report('[conversation-float] could not clear a restored tab:', error)
+              }
+            })
+            return
+          }
           const pane = el.closest('[' + FLOAT_ATTR + ']')
           const paneChanged = pane !== seenPane
           seenPane = pane
@@ -3357,7 +3605,7 @@ window.__ModuleLoader__.load({
           const page = mainPanelOpen() && (columnNow === null || columnSession(columnNow) === null)
           if (page && movedColumn !== null && win !== undefined && win.body.contains(movedColumn)) {
             try {
-              detachColumn(true)
+              detachColumn()
             } catch (error) {
               report('[conversation-float] could not hand the page its column:', error)
             }
@@ -3507,7 +3755,7 @@ window.__ModuleLoader__.load({
         ctxRef = ctx
         // Build marker: lets a probe tell a re-imported client.js from the copy
         // the host still holds in memory (a page refresh does NOT reload it).
-        try { window.__dshFloatBuild = 'pagebands-0.3.2' } catch { /* no window yet */ }
+        try { window.__dshFloatBuild = 'nosnapshot-0.3.3-r2' } catch { /* no window yet */ }
         ctx.effect(() => {
           try {
             return ctx.locale.register(NS, Object.fromEntries(LOCALES.map((id) => [id, { title: COPY[id].floatTitle, description: COPY[id].description }])))
@@ -3550,8 +3798,17 @@ window.__ModuleLoader__.load({
             if (typeof chromeApplyStop === 'function') chromeApplyStop()
           }
           window.addEventListener('pointerdown', onHand, true)
+          // The right bar's own keyboard shortcut (primary+Backslash) is not a
+          // click: a rescue row must still follow a bar collapsed that way.
+          const onBarKey = (event) => {
+            if (event.code !== 'Backslash' && event.key !== '\\') return
+            if (!event.ctrlKey && !event.metaKey) return
+            scheduleRescueSync()
+          }
+          window.addEventListener('keydown', onBarKey, true)
           return () => {
             window.removeEventListener('keydown', escapeOnKey, true)
+            window.removeEventListener('keydown', onBarKey, true)
             document.removeEventListener('click', taskbarRowPress, true)
             window.removeEventListener('pointerdown', onHand, true)
           }
@@ -3571,6 +3828,24 @@ window.__ModuleLoader__.load({
         // A previous build hid the two shipped View buttons; put them back.
         for (const el of document.querySelectorAll('[data-dsh-conversation-float-core-tab]')) el.removeAttribute('data-dsh-conversation-float-core-tab')
         setChromeless(false)
+        // No float effect outlives the run that made it: a rectangle an older
+        // build stored is the only piece that could, and it goes now.
+        clearStoredWindowRects()
+        // A tab the previous run left in the current Session's stored surface is
+        // closed as soon as that surface exists; untilFrame ends the moment it
+        // does, so a normal boot pays one store read per frame for nothing.
+        untilFrame(
+          () => {
+            const live = liveSession()
+            return live !== null && tabIdFor(live) !== null
+          },
+          () => {
+            clearRestoredDock(liveSession())
+            scheduleRescueSync()
+          },
+          3000,
+        )
+        scheduleRescueSync()
 
 
         ctx.effect(() => {
@@ -3692,6 +3967,12 @@ window.__ModuleLoader__.load({
               scanned: scanned === null ? null : columnSession(scanned),
               columns: document.querySelectorAll('[data-conversation-session]').length,
               windows: windows.size,
+              rescue: {
+                rows: rescueRows.size,
+                sessions: [...rescueRows.keys()],
+                cleared: [...restoredCleared],
+              },
+              invoked: [...invokedThisRun],
               compat: compatReport(),
               lastError: window.__dshFloatLastError ?? null,
               waits: pendingWaits.size,
@@ -3712,9 +3993,9 @@ window.__ModuleLoader__.load({
           get moved() {
             return movedColumn !== null
           },
-          /** What the sidebars restore is working from, for the test harness. */
+          /** What the sidebar retry is working from, for the test harness. */
           get chrome() {
-            return { saved: savedChrome, chromeless, retrying: typeof chromeApplyStop === 'function' }
+            return { chromeless, retrying: typeof chromeApplyStop === 'function' }
           },
         }
         // The probe is READ-ONLY unless a page asked for the harness. The
@@ -3728,7 +4009,11 @@ window.__ModuleLoader__.load({
         }
         ctx.effect(() => {
           window.addEventListener('resize', reclampWindows)
-          return () => window.removeEventListener('resize', reclampWindows)
+          window.addEventListener('resize', scheduleRescueSync)
+          return () => {
+            window.removeEventListener('resize', reclampWindows)
+            window.removeEventListener('resize', scheduleRescueSync)
+          }
         })
 
         // The Session on screen is DSH's own state, and DSH publishes it: one
@@ -3793,10 +4078,13 @@ window.__ModuleLoader__.load({
         ctx.effect(() => () => {
           // Nothing this instance scheduled may outlive it: every wait is a
           // frame loop, and a frame loop left running holds a dead closure.
+          rescueSyncOff = true
           cancelWaits()
           hidePreview()
-          // Unloading is not a user close: leave the sidebars alone.
-          suspendRestore = true
+          for (const dispose of rescueRows.values()) {
+            try { dispose() } catch { /* the slot may be gone */ }
+          }
+          rescueRows.clear()
           detachColumn()
           delete window.__dshSessionWindow
         })

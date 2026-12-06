@@ -24,9 +24,9 @@ The same button cycles through three states:
 2. hide the DSH interface and leave only the float;
 3. show the DSH interface again.
 
-Closing the float, minimising it into the left sidebar, or docking it into the right sidebar restores the sidebars to the arrangement captured when the float opened. The snapshot is taken once and is not overwritten while the window is up. Changes you make to the sidebars while the float is open are not tracked.
+Closing the float or minimising it into the left sidebar leaves the sidebars where they are. They stay exactly as you left them, and changes you make while the float is open carry over to the layout after it closes: the plugin keeps no sidebar snapshot to restore. Docking is different — the conversation becomes a page of DSH's own right sidebar, and DSH owns that bar from then on.
 
-The window's **—** button minimises it: the window disappears, but its left-sidebar taskbar row stays. Click that row to bring it back. The **✕** button closes it for good: the window and its row go away, and the conversation returns to the middle column.
+The window's **—** button minimises it: the window disappears, but its left-sidebar taskbar row stays. Click that row to bring it back. When the float was the only thing on screen, **—** also brings the DSH interface back and puts both sidebars away, so minimising never leaves a blank page behind. The **✕** button closes it for good: the window and its row go away, and the conversation returns to the middle column.
 
 While DSH is hidden, **Escape** brings the interface back.
 
@@ -65,6 +65,8 @@ Each Session can have one float. Every float gets a row in the left sidebar, ord
 
 The right sidebar guide's own **Move the conversation here** row hands the tab to DSH's right sidebar; a drag never docks, because the right column is drawn only while the Conversation fills the main column. The tab type is registered with `keepMounted`, so switching to another right-sidebar tab leaves the conversation in its own tab body. The column follows whichever retained body is on screen while its Session is live; for any other Session the middle column is the seat again.
 
+Collapsing the right sidebar while the conversation is docked there gives that Session a row in the **left** sidebar: the page, its tab strip and the conversation all went inside the bar that collapsed. The row stays while you work in another Session — each Session keeps its own right bar. Clicking the row selects the docked Session and **expands** its right sidebar. It never toggles — a bar that is already open stays open.
+
 ## Draft and composer
 
 A Session has one input shell and one editor, and the editor can only ride one DOM root at a time. When the conversation moves between the middle column, a window and a right-sidebar page, the plugin re-attaches the editor to the composer on screen and restores the draft writer into an empty slot. The draft you see is the draft that gets sent.
@@ -82,7 +84,7 @@ Each animation frame does at most one layout measurement. The three drop bands a
 - A window whose Session is not live shows a **read-only transcript**: no View tabs, no composer. Switch it to the live Session to type.
 - The live float keeps a full local conversation while a non-conversation page is open, but that page is **behind the window**. The float does not shrink to a sidebar or dock itself automatically.
 - The float belongs to the Session that opened it. Switching Sessions hands the conversation to the new Session's middle column or its own float; switching back brings the old float back.
-- Restarting DSH clears floats and taskbar rows. The conversation returns to the middle column.
+- Restarting DSH clears every float effect: windows, taskbar rows, window positions, minimised state and right-sidebar docks. The conversation returns to the middle column, and selecting the Session later does not bring the last arrangement back.
 - The composer repair uses a few DSH-internal shapes (the editor behind the composer box, the conversation input shell, and its draft slot). A future DSH release that renames them degrades to the old behaviour rather than crashing.
 
 ## Install
@@ -91,18 +93,18 @@ Requires DSH **>= 0.2.2-rc.1**.
 
 ### From npm
 
-    npm i dsh-conversation-float@0.3.0
+    npm i dsh-conversation-float@0.3.3
 
 Then register it in the **profile's `package.json`** — both steps are required:
 
-1. add `"dsh-conversation-float": "^0.3.0"` to `dependencies`;
+1. add `"dsh-conversation-float": "^0.3.3"` to `dependencies`;
 2. add `"dsh-conversation-float"` to the profile's `dsh.profile.bundles` list.
 
 Only a registered bundle shows up in the plugin list and can be toggled.
 
 ### From a tarball
 
-    dsh plugin add <path-to>/dsh-conversation-float-0.3.0.tgz
+    dsh plugin add <path-to>/dsh-conversation-float-0.3.3.tgz
 
 Or put the tarball in the profile and use a `file:` dependency, then add the name to the bundle list.
 

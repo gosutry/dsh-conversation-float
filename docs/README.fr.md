@@ -24,9 +24,9 @@ Le même bouton cycle entre trois états :
 2. masquer l'interface DSH et ne laisser que le flottant ;
 3. réafficher l'interface DSH.
 
-Fermer le flottant, le réduire dans la barre latérale gauche ou l'ancrer dans la barre latérale droite remet les barres latérales dans la disposition capturée à l'ouverture du flottant. L'instantané est pris une seule fois et n'est pas écrasé tant que la fenêtre est affichée. Les modifications que vous apportez aux barres latérales pendant que le flottant est ouvert ne sont pas suivies.
+Fermer le flottant ou le réduire dans la barre latérale gauche laisse les barres latérales où elles sont. Elles restent exactement comme vous les avez laissées, et les modifications que vous faites pendant que le flottant est ouvert sont conservées dans la disposition après sa fermeture : le plugin ne conserve ni ne restaure d'instantané des barres latérales. L'ancrage est différent : la conversation devient une page de la barre latérale droite de DSH, et DSH gère cette barre à partir de ce moment.
 
-Le bouton **—** de la fenêtre la réduit : la fenêtre disparaît, mais sa ligne de barre des tâches dans la barre latérale gauche reste. Cliquez sur cette ligne pour la faire revenir. Le bouton **✕** la ferme définitivement : la fenêtre et sa ligne disparaissent, et la conversation retourne dans la colonne centrale.
+Le bouton **—** de la fenêtre la réduit : la fenêtre disparaît, mais sa ligne de barre des tâches dans la barre latérale gauche reste. Cliquez sur cette ligne pour la faire revenir. Lorsque le flottant était la seule chose à l'écran, **—** ramène aussi l'interface DSH et écarte les deux barres latérales, de sorte que la réduction ne laisse jamais une page vide. Le bouton **✕** la ferme définitivement : la fenêtre et sa ligne disparaissent, et la conversation retourne dans la colonne centrale.
 
 Pendant que DSH est masqué, **Escape** ramène l'interface.
 
@@ -65,6 +65,8 @@ Chaque Session peut avoir un flottant. Chaque flottant obtient une ligne dans la
 
 La ligne **Déplacer la conversation ici** de la barre latérale droite elle-même confie l'onglet à la barre latérale droite de DSH ; le glisser n'ancre plus, car la colonne droite n'est dessinée que tant que la conversation occupe la colonne principale. Le type d'onglet est enregistré avec `keepMounted`, de sorte que passer à un autre onglet de la barre latérale droite laisse la conversation dans le corps de son propre onglet. La colonne suit le corps retenu qui est à l'écran tant que sa Session est active ; pour toute autre Session, la colonne centrale redevient la place.
 
+Replier la barre latérale droite pendant que la conversation y est ancrée donne à cette Session une ligne dans la barre latérale **gauche** : la page, sa bande d'onglets et la conversation sont toutes entrées dans la barre qui s'est repliée. La ligne reste pendant que vous travaillez dans une autre Session — chaque Session garde sa propre barre droite. Cliquer sur la ligne sélectionne la Session ancrée et **déploie** sa barre latérale droite. Elle ne bascule jamais : une barre déjà ouverte reste ouverte.
+
 ## Brouillon et composeur
 
 Une Session possède une seule enveloppe de saisie et un seul éditeur, et l'éditeur ne peut être rattaché qu'à une seule racine DOM à la fois. Lorsque la conversation se déplace entre la colonne centrale, une fenêtre et une page de la barre latérale droite, le plugin rattache à nouveau l'éditeur au composeur affiché et restaure le rédacteur de brouillon dans un emplacement vide. Le brouillon que vous voyez est le brouillon qui sera envoyé.
@@ -82,7 +84,7 @@ Chaque image d'animation effectue au plus une mesure de mise en page. Les trois 
 - Une fenêtre dont la Session n'est pas active affiche une **transcription en lecture seule** : pas d'onglets View, pas de composeur. Passez-la à la Session active pour écrire.
 - Le flottant actif conserve une conversation locale complète tant qu'une page hors conversation est ouverte, mais cette page se trouve **derrière la fenêtre**. Le flottant ne se réduit pas automatiquement à une barre latérale et ne s'ancre pas de lui-même.
 - Le flottant appartient à la Session qui l'a ouvert. Changer de Session confie la conversation à la colonne centrale de la nouvelle Session ou à son propre flottant ; revenir en arrière ramène l'ancien flottant.
-- Redémarrer DSH efface les flottants et les lignes de barre des tâches. La conversation retourne dans la colonne centrale.
+- Redémarrer DSH efface tous les effets de flottant : fenêtres, lignes de barre des tâches, positions des fenêtres, état réduit et ancrages dans la barre latérale droite. La conversation retourne dans la colonne centrale, et sélectionner la Session plus tard ne ramène pas la dernière disposition.
 - La réparation du composeur utilise quelques formes internes à DSH (l'éditeur derrière la boîte de composeur, l'enveloppe de saisie de la conversation et son emplacement de brouillon). Une future version de DSH qui les renommerait se dégraderait vers l'ancien comportement plutôt que de planter.
 
 ## Installation
@@ -91,18 +93,18 @@ Nécessite DSH **>= 0.2.2-rc.1**.
 
 ### Depuis npm
 
-    npm i dsh-conversation-float@0.3.0
+    npm i dsh-conversation-float@0.3.3
 
 Ensuite, enregistrez-le dans le **`package.json` du profil** — les deux étapes sont obligatoires :
 
-1. ajoutez `"dsh-conversation-float": "^0.3.0"` à `dependencies` ;
+1. ajoutez `"dsh-conversation-float": "^0.3.3"` à `dependencies` ;
 2. ajoutez `"dsh-conversation-float"` à la liste `dsh.profile.bundles` du profil.
 
 Seul un bundle enregistré apparaît dans la liste des plugins et peut être activé.
 
 ### Depuis une archive tarball
 
-    dsh plugin add <path-to>/dsh-conversation-float-0.3.0.tgz
+    dsh plugin add <path-to>/dsh-conversation-float-0.3.3.tgz
 
 Ou placez l'archive dans le profil et utilisez une dépendance `file:`, puis ajoutez le nom à la liste des bundles.
 

@@ -24,9 +24,9 @@ El mismo botón recorre tres estados:
 2. ocultar la interfaz de DSH y dejar solo la ventana flotante;
 3. volver a mostrar la interfaz de DSH.
 
-Cerrar la ventana flotante, minimizarla en la barra lateral izquierda o acoplarla en la barra lateral derecha devuelve las barras laterales a la disposición capturada cuando se abrió la ventana. La instantánea se toma una sola vez y no se sobrescribe mientras la ventana está abierta. Los cambios que hagas en las barras laterales con la ventana abierta no se registran.
+Cerrar la ventana flotante o minimizarla en la barra lateral izquierda deja las barras laterales donde están. Se quedan exactamente como las dejaste, y los cambios que hagas mientras la ventana está abierta se mantienen en la disposición posterior al cierre: el plugin no guarda ni restaura ninguna instantánea de las barras laterales. Acoplar es distinto: la conversación pasa a ser una página de la propia barra lateral derecha de DSH, y DSH administra esa barra desde entonces.
 
-El botón **—** de la ventana la minimiza: la ventana desaparece, pero su fila de la barra de tareas en la barra lateral izquierda se queda. Haz clic en esa fila para traerla de vuelta. El botón **✕** la cierra definitivamente: la ventana y su fila desaparecen, y la conversación vuelve a la columna central.
+El botón **—** de la ventana la minimiza: la ventana desaparece, pero su fila de la barra de tareas en la barra lateral izquierda se queda. Haz clic en esa fila para traerla de vuelta. Cuando la ventana flotante era lo único en pantalla, **—** también devuelve la interfaz de DSH y aparta ambas barras laterales, así que minimizar nunca deja una página en blanco. El botón **✕** la cierra definitivamente: la ventana y su fila desaparecen, y la conversación vuelve a la columna central.
 
 Mientras DSH está oculto, **Escape** devuelve la interfaz.
 
@@ -65,6 +65,8 @@ Cada Session puede tener una ventana flotante. Cada ventana flotante recibe una 
 
 La fila **Mover la conversación aquí** de la propia barra lateral derecha entrega la pestaña a la barra lateral derecha de DSH; arrastrar ya no acopla, porque la columna derecha solo se dibuja mientras la conversación ocupa la columna principal. El tipo de pestaña se registra con `keepMounted`, así que cambiar a otra pestaña de la barra lateral derecha deja la conversación en el cuerpo de su propia pestaña. La columna sigue al cuerpo retenido que esté en pantalla mientras su Session está activa; para cualquier otra Session, la columna central vuelve a ser el asiento.
 
+Si pliegas la barra lateral derecha mientras la conversación está acoplada allí, esa Session recibe una fila en la barra lateral **izquierda**: la página, su tira de pestañas y la conversación quedaron dentro de la barra que se plegó. La fila permanece mientras trabajas en otra Session; cada Session conserva su propia barra derecha. Al hacer clic en la fila se selecciona la Session acoplada y se **expande** su barra lateral derecha. Nunca alterna: una barra que ya está abierta sigue abierta.
+
 ## Borrador y compositor
 
 Una Session tiene una sola carcasa de entrada y un solo editor, y el editor solo puede ir sobre una raíz del DOM cada vez. Cuando la conversación se mueve entre la columna central, una ventana y una página de la barra lateral derecha, el plugin vuelve a enganchar el editor al compositor en pantalla y restaura el escritor de borradores en una ranura vacía. El borrador que ves es el borrador que se envía.
@@ -82,7 +84,7 @@ Cada fotograma de animación hace como máximo una medición de diseño. Las tre
 - Una ventana cuya Session no está activa muestra una **transcripción de solo lectura**: sin pestañas View, sin compositor. Cámbiala a la Session activa para escribir.
 - La ventana flotante activa mantiene una conversación local completa mientras hay abierta una página que no es de conversación, pero esa página está **detrás de la ventana**. La ventana flotante no se encoge a una barra lateral ni se acopla sola.
 - La ventana flotante pertenece a la Session que la abrió. Cambiar de Session entrega la conversación a la columna central de la nueva Session o a su propia ventana flotante; volver atrás recupera la antigua ventana flotante.
-- Reiniciar DSH borra las ventanas flotantes y las filas de la barra de tareas. La conversación vuelve a la columna central.
+- Reiniciar DSH borra todos los efectos flotantes: ventanas, filas de la barra de tareas, posiciones de las ventanas, estado minimizado y acoplamientos en la barra lateral derecha. La conversación vuelve a la columna central, y seleccionar la Session más tarde no recupera la última disposición.
 - La reparación del compositor usa unas pocas formas internas de DSH (el editor detrás de la caja del compositor, la carcasa de entrada de la conversación y su ranura de borrador). Una futura versión de DSH que las renombre degrada al comportamiento anterior en lugar de fallar.
 
 ## Instalación
@@ -91,18 +93,18 @@ Requiere DSH **>= 0.2.2-rc.1**.
 
 ### Desde npm
 
-    npm i dsh-conversation-float@0.3.0
+    npm i dsh-conversation-float@0.3.3
 
 Después regístralo en el **`package.json` del perfil**: ambos pasos son obligatorios:
 
-1. añade `"dsh-conversation-float": "^0.3.0"` a `dependencies`;
+1. añade `"dsh-conversation-float": "^0.3.3"` a `dependencies`;
 2. añade `"dsh-conversation-float"` a la lista `dsh.profile.bundles` del perfil.
 
 Solo un bundle registrado aparece en la lista de plugins y se puede activar o desactivar.
 
 ### Desde un tarball
 
-    dsh plugin add <path-to>/dsh-conversation-float-0.3.0.tgz
+    dsh plugin add <path-to>/dsh-conversation-float-0.3.3.tgz
 
 O pon el tarball en el perfil y usa una dependencia `file:`, y luego añade el nombre a la lista de bundles.
 
