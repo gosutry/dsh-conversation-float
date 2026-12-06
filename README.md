@@ -24,9 +24,9 @@ The same button cycles through three states:
 2. hide the DSH interface and leave only the float;
 3. show the DSH interface again.
 
-Closing the float or minimising it into the left sidebar leaves the sidebars where they are. They stay exactly as you left them, and changes you make while the float is open carry over to the layout after it closes: the plugin keeps no sidebar snapshot to restore. Docking is different — the conversation becomes a page of DSH's own right sidebar, and DSH owns that bar from then on.
+Closing the float or minimising it into the left sidebar restores no sidebar arrangement: the plugin keeps no sidebar snapshot, and what you change while the float is open stays that way after it closes. The one exception is the blank-page guard described next. Docking is different — the conversation becomes a page of DSH's own right sidebar, and DSH owns that bar from then on.
 
-The window's **—** button minimises it: the window disappears, but its left-sidebar taskbar row stays. Click that row to bring it back. When the float was the only thing on screen, **—** also brings the DSH interface back and puts both sidebars away, so minimising never leaves a blank page behind. The **✕** button closes it for good: the window and its row go away, and the conversation returns to the middle column.
+The window's **—** button minimises it: the window disappears, but its left-sidebar taskbar row stays. Click that row to bring it back. When the float has hidden the DSH interface and it is the last window on screen, **—** also brings the interface back and puts both sidebars away, so minimising never leaves a blank page behind. The **✕** button closes it for good: the window and its row go away, and the conversation returns to the middle column.
 
 While DSH is hidden, **Escape** brings the interface back.
 
@@ -65,7 +65,7 @@ Each Session can have one float. Every float gets a row in the left sidebar, ord
 
 The right sidebar guide's own **Move the conversation here** row hands the tab to DSH's right sidebar; a drag never docks, because the right column is drawn only while the Conversation fills the main column. The tab type is registered with `keepMounted`, so switching to another right-sidebar tab leaves the conversation in its own tab body. The column follows whichever retained body is on screen while its Session is live; for any other Session the middle column is the seat again.
 
-Collapsing the right sidebar while the conversation is docked there gives that Session a row in the **left** sidebar: the page, its tab strip and the conversation all went inside the bar that collapsed. The row stays while you work in another Session — each Session keeps its own right bar. Clicking the row selects the docked Session and **expands** its right sidebar. It never toggles — a bar that is already open stays open.
+Collapsing the right sidebar while the conversation is docked there gives that Session a row in the **left** sidebar: the page, its tab strip and the conversation all went inside the bar that collapsed. The row stays while you work in another Session — each Session keeps its own right bar. Clicking the row selects the docked Session and **expands** its right sidebar. It never toggles — a bar that is already open stays open. The row also stays on screen while you open Plugins, Automations, Settings or another left-sidebar entry; clicking it there leaves that page, switches back to the Session and expands the right sidebar. It wears DSH's own right-sidebar icon, and it appears only for Sessions docked in this run.
 
 ## Draft and composer
 

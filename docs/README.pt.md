@@ -24,9 +24,9 @@ O mesmo botão percorre três estados:
 2. ocultar a interface do DSH e deixar apenas o flutuante;
 3. mostrar novamente a interface do DSH.
 
-Fechar o flutuante ou minimizá-lo na barra lateral esquerda deixa as barras laterais onde estão. Ficam exatamente como as deixou, e as alterações que fizer enquanto o flutuante está aberto passam para a disposição depois de o fechar: o plugin não guarda nem repõe qualquer captura das barras laterais. Ancorar é diferente — a conversa passa a ser uma página da própria barra lateral direita do DSH, e o DSH passa a gerir essa barra.
+Fechar o flutuante ou minimizá-lo na barra lateral esquerda não repõe qualquer disposição das barras: o plugin não guarda qualquer captura, e o que alterar com a janela aberta fica assim depois de a fechar. A única exceção é a proteção contra a página em branco descrita a seguir. Ancorar é diferente — a conversa passa a ser uma página da própria barra lateral direita do DSH, e o DSH passa a gerir essa barra.
 
-O botão **—** da janela minimiza-a: a janela desaparece, mas a sua linha na barra de tarefas da barra lateral esquerda mantém-se. Clique nessa linha para a trazer de volta. Quando o flutuante era a única coisa no ecrã, **—** também traz a interface do DSH de volta e afasta as duas barras laterais, pelo que minimizar nunca deixa uma página em branco. O botão **✕** fecha-a de vez: a janela e a sua linha desaparecem, e a conversa volta para a coluna central.
+O botão **—** da janela minimiza-a: a janela desaparece, mas a sua linha na barra de tarefas da barra lateral esquerda mantém-se. Clique nessa linha para a trazer de volta. Quando o flutuante escondeu a interface do DSH e é a última janela no ecrã, **—** também a traz de volta e afasta as duas barras laterais, pelo que minimizar nunca deixa uma página em branco. O botão **✕** fecha-a de vez: a janela e a sua linha desaparecem, e a conversa volta para a coluna central.
 
 Enquanto o DSH está oculto, **Escape** traz a interface de volta.
 
@@ -65,7 +65,7 @@ Cada sessão pode ter um flutuante. Cada flutuante ganha uma linha na barra late
 
 A linha **Mover a conversa para aqui** da própria barra lateral direita entrega o separador à barra lateral direita do DSH; arrastar já não ancora, porque a coluna direita só é desenhada enquanto a conversa ocupa a coluna principal. O tipo de separador é registado com `keepMounted`, pelo que mudar para outro separador da barra direita deixa a conversa no corpo do seu próprio separador. A coluna segue o corpo retido que estiver no ecrã enquanto a sua sessão está ativa; para qualquer outra sessão, a coluna central volta a ser o lugar.
 
-Fechar a barra lateral direita enquanto a conversa está ancorada ali dá a essa sessão uma linha na barra lateral **esquerda**: a página, a sua faixa de separadores e a conversa foram todas para dentro da barra que fechou. A linha mantém-se enquanto trabalha noutra sessão — cada sessão guarda a sua própria barra direita. Clicar na linha seleciona a sessão ancorada e **expande** a sua barra lateral direita. Nunca alterna — uma barra já aberta continua aberta.
+Fechar a barra lateral direita enquanto a conversa está ancorada ali dá a essa sessão uma linha na barra lateral **esquerda**: a página, a sua faixa de separadores e a conversa foram todas para dentro da barra que fechou. A linha mantém-se enquanto trabalha noutra sessão — cada sessão guarda a sua própria barra direita. Clicar na linha seleciona a sessão ancorada e **expande** a sua barra lateral direita. Nunca alterna — uma barra já aberta continua aberta. A linha também permanece no ecrã quando abre Plugins, Automações, Definições ou outra entrada da barra lateral esquerda; clicar aí sai dessa página, volta à sessão e expande a sua barra lateral direita. Usa o ícone próprio da barra lateral direita do DSH e só aparece para sessões ancoradas nesta execução.
 
 ## Rascunho e compositor
 
