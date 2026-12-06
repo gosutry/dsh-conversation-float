@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Janela flutuante da conversa",
-    "description": "Transforma a vista de conversa no painel flutuante do próprio DSH: à esquerda guarda na barra lateral, no centro volta à coluna central, à direita ancora na barra direita."
+    "description": "Transforma a vista de conversa em uma janela flutuante dentro do DSH: à esquerda ela fica na barra lateral esquerda, no centro volta à coluna central, à direita é ancorada na barra lateral direita."
   }
 }

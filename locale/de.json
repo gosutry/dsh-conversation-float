@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Konversations-Float",
-    "description": "Macht die Konversationsansicht zu DSH eigenem schwebenden Panel: nach links ziehen legt sie in der linken Seitenleiste ab, Mitte bringt sie zurück, rechts dockt sie rechts an."
+    "description": "Macht die Konversationsansicht zu einem schwebenden Fenster innerhalb von DSH: nach links gezogen legt sie sich in der linken Seitenleiste ab, in der Mitte kehrt sie in die mittlere Spalte zurück, rechts dockt sie in der rechten Seitenleiste an."
   }
 }
