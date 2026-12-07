@@ -35,7 +35,6 @@
         "switchTo": "切换到当前会话",
         "minimize": "收起浮窗",
         "group": "浮窗分组",
-        "groupTitle": "浮窗分组",
         "groupBlocked": "这一格已被另一个浮窗占用",
         "groupRelease": "取消当前浮窗的分组",
         "groupSwitchBlocked": "同一列有两个浮窗，先移开一个再切换布局",
@@ -57,7 +56,6 @@
         "switchTo": "Switch to this conversation",
         "minimize": "Minimize",
         "group": "Float group",
-        "groupTitle": "Float group",
         "groupBlocked": "This cell already belongs to another float",
         "groupRelease": "Take this float out of the group",
         "groupSwitchBlocked": "Two floats share one column; move one away first",
@@ -79,7 +77,6 @@
         "switchTo": "Zu dieser Konversation wechseln",
         "minimize": "Minimieren",
         "group": "Fenstergruppe",
-        "groupTitle": "Fenstergruppe",
         "groupBlocked": "Dieses Feld gehört bereits einem anderen Fenster",
         "groupRelease": "Gruppierung dieses Fensters aufheben",
         "groupSwitchBlocked": "Zwei Fenster in derselben Spalte; erst eines herausnehmen",
@@ -101,7 +98,6 @@
         "switchTo": "Cambiar a esta conversación",
         "minimize": "Minimizar",
         "group": "Agrupar ventanas",
-        "groupTitle": "Agrupar ventanas",
         "groupBlocked": "Esta celda ya pertenece a otra ventana",
         "groupRelease": "Quitar esta ventana del grupo",
         "groupSwitchBlocked": "Hay dos ventanas en la misma columna; mueve una antes de cambiar",
@@ -123,7 +119,6 @@
         "switchTo": "Passer à cette conversation",
         "minimize": "Réduire",
         "group": "Grouper les fenêtres",
-        "groupTitle": "Grouper les fenêtres",
         "groupBlocked": "Cette cellule appartient déjà à une autre fenêtre",
         "groupRelease": "Retirer cette fenêtre du groupe",
         "groupSwitchBlocked": "Deux fenêtres dans la même colonne ; déplacez-en une avant de changer",
@@ -145,7 +140,6 @@
         "switchTo": "この会話に切り替え",
         "minimize": "最小化",
         "group": "ウィンドウグループ",
-        "groupTitle": "ウィンドウグループ",
         "groupBlocked": "この枠は別のウィンドウが使用中です",
         "groupRelease": "このウィンドウのグループを解除",
         "groupSwitchBlocked": "同じ列に2つあります。先に1つを移動してください",
@@ -167,7 +161,6 @@
         "switchTo": "Mudar para esta conversa",
         "minimize": "Minimizar",
         "group": "Agrupar janelas",
-        "groupTitle": "Agrupar janelas",
         "groupBlocked": "Esta célula já pertence a outra janela",
         "groupRelease": "Remover esta janela do grupo",
         "groupSwitchBlocked": "Duas janelas na mesma coluna; mova uma antes de mudar",
@@ -189,7 +182,6 @@
         "switchTo": "Перейти к этой беседе",
         "minimize": "Свернуть",
         "group": "Группа окон",
-        "groupTitle": "Группа окон",
         "groupBlocked": "Эта ячейка уже занята другим окном",
         "groupRelease": "Убрать это окно из группы",
         "groupSwitchBlocked": "В одной колонке два окна; сначала сдвиньте одно",
@@ -1693,7 +1685,6 @@
     const GROUP_HOLD_ATTR = 'data-dsh-conversation-float-group-held'
     const GROUP_BUTTON_ATTR = 'data-dsh-conversation-float-group-button'
     const GROUP_MIN = 220
-    const GROUP_TITLE_MAX = 16
 
     let group = null
     let groupMenu = null
@@ -1718,12 +1709,6 @@
     function groupSeat(sessionId) {
       if (group === null || sessionId === null) return null
       return group.seats.get(sessionId) ?? null
-    }
-
-    function groupTitleOf(sessionId) {
-      const raw = sessionTitle(sessionId) ?? t('floatTitle')
-      const chars = Array.from(raw)
-      return chars.length > GROUP_TITLE_MAX ? chars.slice(0, GROUP_TITLE_MAX - 1).join('') + '…' : raw
     }
 
     function groupCellOwner(cell) {
@@ -2141,11 +2126,7 @@
       const el = menu.el
       const mine = menu.owner !== null ? menu.owner : groupTargetSession()
       el.textContent = ''
-      const title = document.createElement('div')
-      title.className = 'dsw-group-title'
-      title.textContent = t('groupTitle')
-      el.appendChild(title)
-      // The static pick-cell hint is gone; only transient group notices remain.
+      // The static pick-cell hint and title row are gone; only transient group notices remain.
       if (groupNotice !== '') {
         const notice = document.createElement('div')
         notice.className = 'dsw-group-hint'
@@ -2164,15 +2145,7 @@
         if (!state.free) classes.push('is-blocked')
         button.className = classes.join(' ')
         button.disabled = !state.free
-        const fullName = state.owner === null ? '' : (sessionTitle(state.owner) ?? t('floatTitle'))
-        const name = state.owner === null ? '' : groupTitleOf(state.owner)
-        button.title = button.disabled ? t('groupBlocked') : fullName
-        if (name !== '') {
-          const note = document.createElement('span')
-          note.className = 'dsw-group-cell-note'
-          note.textContent = name
-          button.appendChild(note)
-        }
+        button.title = button.disabled ? t('groupBlocked') : ''
         button.addEventListener('click', (event) => {
           event.stopPropagation()
           if (snapToGroupCell(mode, cellId, mine)) closeGroupMenu()
@@ -2271,12 +2244,6 @@
         groupNotice = ''
         if (groupMenu !== null && !groupMenu.el.hidden) renderGroupMenu(groupMenu)
       }, 1800)
-    }
-
-    function syncGroupMenu() {
-      if (groupMenu === null || groupMenu.el.hidden) return
-      renderGroupMenu(groupMenu)
-      positionGroupMenu(groupMenu)
     }
 
     function groupGlyph() {
@@ -3313,7 +3280,7 @@
 }
 
 .dsw-group-menu {
-  position: fixed; z-index: 970; width: 210px; box-sizing: border-box;
+  position: fixed; z-index: 970; width: 264px; box-sizing: border-box;
   padding: 11px; border-radius: 12px;
   background: var(--dsw-alias-bg-base, #fff);
   border: 1px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, .14));
@@ -3322,29 +3289,35 @@
   font: 12px/1.35 ui-sans-serif, system-ui;
 }
 .dsw-group-menu[hidden] { display: none; }
-.dsw-group-title { font-weight: 600; font-size: 12px; }
 .dsw-group-hint {
   margin: 3px 0 8px; font-size: 11px;
   color: var(--dsw-alias-label-secondary, #6b7280);
 }
-.dsw-group-options { display: flex; align-items: stretch; gap: 10px; margin-top: 6px; }
+.dsw-group-options { display: flex; align-items: flex-start; gap: 10px; margin-top: 0; }
 .dsw-group-diagram {
-  flex: 1 1 0; min-width: 0; height: 80px;
+  flex: 1 1 0; min-width: 0; height: auto;
+  aspect-ratio: 16 / 10;
   display: grid; gap: 4px; grid-template-columns: 1fr 1fr;
 }
-.dsw-group-diagram[data-mode="halves"] { grid-template-rows: 80px; }
-.dsw-group-diagram[data-mode="quad"] { grid-template-rows: 38px 38px; }
+.dsw-group-diagram[data-mode="halves"] { grid-template-rows: 1fr; }
+.dsw-group-diagram[data-mode="quad"] { grid-template-rows: 1fr 1fr; }
 .dsw-group-divider {
-  flex: none; width: 1px; margin: 2px 0;
+  flex: none; align-self: stretch; width: 1px; margin: 2px 0;
   background: var(--dsw-alias-border-l3, rgba(0, 0, 0, .14));
 }
 .dsw-group-cell {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 1px; min-width: 0; min-height: 38px; padding: 3px 5px; box-sizing: border-box; overflow: hidden;
+  gap: 1px; min-width: 0; min-height: 0; padding: 3px 5px; box-sizing: border-box; overflow: hidden;
   border: 1px dashed var(--dsw-alias-border-l3, rgba(0, 0, 0, .3));
-  border-radius: 7px; background: transparent; color: inherit;
+  border-radius: 0; background: transparent; color: inherit;
   font: 11px/1.2 ui-sans-serif, system-ui; cursor: pointer;
 }
+.dsw-group-diagram[data-mode="halves"] [data-dsh-conversation-float-group-cell="halves:l"] { border-radius: 7px 0 0 7px; }
+.dsw-group-diagram[data-mode="halves"] [data-dsh-conversation-float-group-cell="halves:r"] { border-radius: 0 7px 7px 0; }
+.dsw-group-diagram[data-mode="quad"] [data-dsh-conversation-float-group-cell="quad:tl"] { border-radius: 7px 0 0 0; }
+.dsw-group-diagram[data-mode="quad"] [data-dsh-conversation-float-group-cell="quad:tr"] { border-radius: 0 7px 0 0; }
+.dsw-group-diagram[data-mode="quad"] [data-dsh-conversation-float-group-cell="quad:bl"] { border-radius: 0 0 0 7px; }
+.dsw-group-diagram[data-mode="quad"] [data-dsh-conversation-float-group-cell="quad:br"] { border-radius: 0 0 7px 0; }
 .dsw-group-cell:hover:not(:disabled) {
   border-color: var(--dsw-alias-brand-primary, #4d6bfe);
   background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4d6bfe) 8%, transparent);
@@ -3355,11 +3328,6 @@
   background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4d6bfe) 12%, transparent);
 }
 .dsw-group-cell.is-blocked, .dsw-group-cell:disabled { opacity: .4; cursor: not-allowed; }
-.dsw-group-cell-note {
-  display: block; width: 100%; max-width: 100%;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: 10px; color: var(--dsw-alias-label-secondary, #6b7280);
-}
 .dsw-group-release {
   width: 100%; margin-top: 9px; padding: 6px 8px;
   border: 0; border-radius: 7px;
@@ -3665,7 +3633,6 @@
       inject: ['slots', 'locale'],
       apply(ctx) {
         ctxRef = ctx
-          try { window.__dshFloatBuild = 'handoff-0.3.6' } catch {   }
         ctx.effect(() => {
           try {
             return ctx.locale.register(NS, Object.fromEntries(LOCALES.map((id) => [id, { title: COPY[id].floatTitle, description: COPY[id].description }])))
@@ -3836,7 +3803,6 @@
             const page = column === null ? null : column.closest('[data-sidebar-right-session]')
             const scanned = scanColumn()
             return {
-              build: window.__dshFloatBuild ?? null,
               followingSession: followingSelection,
               live: liveSession(),
               selected: selectedSession(),

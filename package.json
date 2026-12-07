@@ -1,6 +1,6 @@
 {
   "name": "dsh-conversation-float",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "private": false,
   "type": "module",
   "main": "./index.js",
