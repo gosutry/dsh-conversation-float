@@ -36,15 +36,6 @@
         "minimize": "收起浮窗",
         "group": "浮窗分组",
         "groupTitle": "浮窗分组",
-        "groupHint": "选一格放下当前浮窗；未被移动或缩放的浮窗会一直占着这一格，格子之间的边可以拖动。",
-        "groupHalves": "左右两格",
-        "groupQuad": "四格",
-        "groupLeft": "左格",
-        "groupRight": "右格",
-        "groupTL": "左上",
-        "groupTR": "右上",
-        "groupBL": "左下",
-        "groupBR": "右下",
         "groupBlocked": "这一格已被另一个浮窗占用",
         "groupRelease": "取消当前浮窗的分组",
         "groupSwitchBlocked": "同一列有两个浮窗，先移开一个再切换布局",
@@ -67,15 +58,6 @@
         "minimize": "Minimize",
         "group": "Float group",
         "groupTitle": "Float group",
-        "groupHint": "Pick a cell for this float. Until it is moved or resized, it keeps that cell; the edges between cells can be dragged.",
-        "groupHalves": "Two columns",
-        "groupQuad": "Four cells",
-        "groupLeft": "Left",
-        "groupRight": "Right",
-        "groupTL": "Top left",
-        "groupTR": "Top right",
-        "groupBL": "Bottom left",
-        "groupBR": "Bottom right",
         "groupBlocked": "This cell already belongs to another float",
         "groupRelease": "Take this float out of the group",
         "groupSwitchBlocked": "Two floats share one column; move one away first",
@@ -98,15 +80,6 @@
         "minimize": "Minimieren",
         "group": "Fenstergruppe",
         "groupTitle": "Fenstergruppe",
-        "groupHint": "Wähle ein Feld für dieses Fenster. Solange es nicht verschoben oder in der Größe geändert wird, bleibt es im Feld; die Kanten zwischen den Feldern lassen sich ziehen.",
-        "groupHalves": "Zwei Spalten",
-        "groupQuad": "Vier Felder",
-        "groupLeft": "Links",
-        "groupRight": "Rechts",
-        "groupTL": "Oben links",
-        "groupTR": "Oben rechts",
-        "groupBL": "Unten links",
-        "groupBR": "Unten rechts",
         "groupBlocked": "Dieses Feld gehört bereits einem anderen Fenster",
         "groupRelease": "Gruppierung dieses Fensters aufheben",
         "groupSwitchBlocked": "Zwei Fenster in derselben Spalte; erst eines herausnehmen",
@@ -129,15 +102,6 @@
         "minimize": "Minimizar",
         "group": "Agrupar ventanas",
         "groupTitle": "Agrupar ventanas",
-        "groupHint": "Elige una celda para esta ventana. Mientras no se mueva ni cambie de tamaño, ocupará esa celda; los bordes entre celdas se pueden arrastrar.",
-        "groupHalves": "Dos columnas",
-        "groupQuad": "Cuatro celdas",
-        "groupLeft": "Izquierda",
-        "groupRight": "Derecha",
-        "groupTL": "Arriba izq.",
-        "groupTR": "Arriba der.",
-        "groupBL": "Abajo izq.",
-        "groupBR": "Abajo der.",
         "groupBlocked": "Esta celda ya pertenece a otra ventana",
         "groupRelease": "Quitar esta ventana del grupo",
         "groupSwitchBlocked": "Hay dos ventanas en la misma columna; mueve una antes de cambiar",
@@ -160,15 +124,6 @@
         "minimize": "Réduire",
         "group": "Grouper les fenêtres",
         "groupTitle": "Grouper les fenêtres",
-        "groupHint": "Choisissez une cellule pour cette fenêtre. Tant qu'elle n'est ni déplacée ni redimensionnée, elle occupe la cellule ; les bords entre cellules se font glisser.",
-        "groupHalves": "Deux colonnes",
-        "groupQuad": "Quatre cellules",
-        "groupLeft": "Gauche",
-        "groupRight": "Droite",
-        "groupTL": "En haut à gauche",
-        "groupTR": "En haut à droite",
-        "groupBL": "En bas à gauche",
-        "groupBR": "En bas à droite",
         "groupBlocked": "Cette cellule appartient déjà à une autre fenêtre",
         "groupRelease": "Retirer cette fenêtre du groupe",
         "groupSwitchBlocked": "Deux fenêtres dans la même colonne ; déplacez-en une avant de changer",
@@ -191,15 +146,6 @@
         "minimize": "最小化",
         "group": "ウィンドウグループ",
         "groupTitle": "ウィンドウグループ",
-        "groupHint": "このウィンドウを置く枠を選びます。移動もサイズ変更もしなければその枠を占め続け、枠の境目はドラッグできます。",
-        "groupHalves": "左右2分割",
-        "groupQuad": "4分割",
-        "groupLeft": "左",
-        "groupRight": "右",
-        "groupTL": "左上",
-        "groupTR": "右上",
-        "groupBL": "左下",
-        "groupBR": "右下",
         "groupBlocked": "この枠は別のウィンドウが使用中です",
         "groupRelease": "このウィンドウのグループを解除",
         "groupSwitchBlocked": "同じ列に2つあります。先に1つを移動してください",
@@ -222,15 +168,6 @@
         "minimize": "Minimizar",
         "group": "Agrupar janelas",
         "groupTitle": "Agrupar janelas",
-        "groupHint": "Escolha uma célula para esta janela. Enquanto não for movida nem redimensionada, ela ocupa a célula; as bordas entre células podem ser arrastadas.",
-        "groupHalves": "Duas colunas",
-        "groupQuad": "Quatro células",
-        "groupLeft": "Esquerda",
-        "groupRight": "Direita",
-        "groupTL": "Superior esquerda",
-        "groupTR": "Superior direita",
-        "groupBL": "Inferior esquerda",
-        "groupBR": "Inferior direita",
         "groupBlocked": "Esta célula já pertence a outra janela",
         "groupRelease": "Remover esta janela do grupo",
         "groupSwitchBlocked": "Duas janelas na mesma coluna; mova uma antes de mudar",
@@ -253,15 +190,6 @@
         "minimize": "Свернуть",
         "group": "Группа окон",
         "groupTitle": "Группа окон",
-        "groupHint": "Выберите ячейку для этого окна. Пока оно не сдвинуто и не изменено в размере, оно занимает ячейку; границы ячеек можно тянуть.",
-        "groupHalves": "Две колонки",
-        "groupQuad": "Четыре ячейки",
-        "groupLeft": "Слева",
-        "groupRight": "Справа",
-        "groupTL": "Сверху слева",
-        "groupTR": "Сверху справа",
-        "groupBL": "Снизу слева",
-        "groupBR": "Снизу справа",
         "groupBlocked": "Эта ячейка уже занята другим окном",
         "groupRelease": "Убрать это окно из группы",
         "groupSwitchBlocked": "В одной колонке два окна; сначала сдвиньте одно",
@@ -376,43 +304,46 @@
      let sessions = null
      let preview = null
 
-     const pendingWaits = new Set()
+     const waiters = new Set()
 
     function cancelWaits() {
-      for (const stop of [...pendingWaits]) stop()
-      pendingWaits.clear()
+      for (const waiter of [...waiters]) {
+        waiter.done = true
+        waiters.delete(waiter)
+      }
     }
 
-     function untilFrame(check, then, deadlineMs = 2000, onExpire = null) {
-      const started = performance.now()
-      let raf = 0
-      let done = false
-      const stop = () => {
-        if (done) return
-        done = true
-        pendingWaits.delete(stop)
-        if (raf !== 0) window.cancelAnimationFrame(raf)
+    // 条件等待全部由布局/DOM 事件驱动：每次布局事件或 DOM 变化评估一次，
+    // 成立就执行 then；不设时间死线，只有可选的"事件次数"上限。
+    function watchUntil(check, then = null, onExpire = null, passLimit = null) {
+      const waiter = { check, then, onExpire, limit: passLimit, passes: 0, done: false }
+      waiters.add(waiter)
+      return () => {
+        if (waiter.done) return
+        waiter.done = true
+        waiters.delete(waiter)
       }
-      const step = () => {
-        raf = 0
-        if (done) return
+    }
+
+    function flushWatchers() {
+      if (waiters.size === 0) return
+      for (const waiter of [...waiters]) {
+        if (waiter.done) continue
         let ok = false
-        try { ok = check() === true } catch { ok = false }
+        try { ok = waiter.check() === true } catch { ok = false }
         if (ok) {
-          stop()
-          try { then?.() } catch (error) { report('[conversation-float] a deferred step failed:', error) }
-          return
+          waiter.done = true
+          waiters.delete(waiter)
+          try { waiter.then?.() } catch (error) { report('[conversation-float] a deferred step failed:', error) }
+          continue
         }
-        if (performance.now() - started > deadlineMs) {
-          stop()
-          try { onExpire?.() } catch (error) { report('[conversation-float] a deferred fallback failed:', error) }
-          return
+        waiter.passes += 1
+        if (waiter.limit !== null && waiter.passes >= waiter.limit) {
+          waiter.done = true
+          waiters.delete(waiter)
+          try { waiter.onExpire?.() } catch (error) { report('[conversation-float] a deferred fallback failed:', error) }
         }
-        raf = window.requestAnimationFrame(step)
       }
-      pendingWaits.add(stop)
-      raf = window.requestAnimationFrame(step)
-      return stop
     }
 
       function floatDebugEnabled() {
@@ -427,7 +358,6 @@
     function report(...args) {
       try {
         window.__dshFloatLastError = {
-          at: Date.now(),
           text: args.map((value) => (value && value.stack) || String(value)).join(' '),
         }
       } catch {   }
@@ -478,7 +408,8 @@
         if (!keepHome || movedFrom === null) {
         const parent = column.parentNode
            const fromHost = parent !== null && typeof parent.closest === 'function'
-          && (parent.closest(`[${WINDOW_ATTR}]`) !== null || parent.closest(`[${BODY_ATTR}]`) !== null)
+          && (parent.closest(`[${WINDOW_ATTR}]`) !== null || parent.closest(`[${BODY_ATTR}]`) !== null
+            || parent.closest(`[${FLOAT_ATTR}]`) !== null)
         if (fromHost) {
           const seat = homeSeat(null)
           movedFrom = seat === null ? null : { parent: seat.parent, next: seat.before }
@@ -494,6 +425,10 @@
       column.style.minHeight = "0"
       column.style.overflow = "hidden"
       container.appendChild(column)
+      if (container.closest(`[${FLOAT_ATTR}]`) === null) {
+        const dockPane = container.closest('[data-dockkit-pane]')
+        if (dockPane !== null && dockPane.hasAttribute(WINDOW_HIDE_PANE_ATTR)) dockPane.removeAttribute(WINDOW_HIDE_PANE_ATTR)
+      }
       column.removeAttribute(TRANSIT_ATTR)
       noteColumnMoved()
       const ownPanel = floatPanel()
@@ -665,10 +600,11 @@
       heal()
            const box = liveComposerBox()
       if (box === null) return
-      untilFrame(() => {
+      watchUntil(() => {
         heal()
+        if (!box.isConnected) return true
         return editorAttachedTo(box)
-      }, null, 1200)
+      }, null, null, 120)
     }
 
      function liveComposerBox() {
@@ -696,6 +632,13 @@
     }
 
     function detachColumn() {
+      // Keep the conversation inside the window that is taking it over from a
+      // native float; the float's teardown would otherwise send it back to the
+      // middle column for a frame.
+      if (nativeHandoffs.size > 0 && movedColumn !== null) {
+        const holder = movedColumn.closest(`[${WINDOW_ATTR}]`)
+        if (holder !== null && nativeHandoffs.has(holder.getAttribute(WINDOW_ATTR))) return
+      }
       const column = movedColumn
       const home = movedFrom
       if (column !== null) column.removeAttribute(COLUMN_ATTR)
@@ -784,7 +727,7 @@
       return owner === null || session === null || owner === session
     }
 
-     let columnOrphanedAt = 0
+     let orphanPasses = 0
      let lastSession = null
      function liveSession() {
           if (passMemo !== null && passMemo.liveKnown) return passMemo.live
@@ -812,6 +755,7 @@
       kickScheduled = true
       const run = () => {
         kickScheduled = false
+        flushWatchers()
         notifyLayout()
       }
          if (frames >= 2) window.requestAnimationFrame(() => window.requestAnimationFrame(run))
@@ -898,25 +842,23 @@
      function reconcileLiveColumn() {
       const column = movedColumn
       if (column === null) {
-        columnOrphanedAt = 0
+        orphanPasses = 0
         return false
       }
       if (!column.isConnected) {
            if (scanColumn() !== null) {
-          columnOrphanedAt = 0
+          orphanPasses = 0
           forgetColumn(column, false)
           return true
         }
-           if (columnOrphanedAt === 0) {
-          columnOrphanedAt = Date.now()
-          return false
-        }
-        if (Date.now() - columnOrphanedAt < 700) return false
-        columnOrphanedAt = 0
+        // 掉出 DOM 后不再按时间等待：按布局事件次数计，连续 12 次仍无新列才放弃
+        orphanPasses += 1
+        if (orphanPasses < 12) return false
+        orphanPasses = 0
         detachColumn(true)
         return true
       }
-      columnOrphanedAt = 0
+      orphanPasses = 0
       if (column.closest(`[${WINDOW_ATTR}]`) !== null) return false
       if (column.closest(`[${FLOAT_ATTR}]`) !== null) return false
       const page = column.closest('[data-sidebar-right-session]')
@@ -1074,7 +1016,50 @@
       }
     }
 
-     function chromeNow() {
+    // A floated tab hides its native pane so the window can host the column.
+    // Once the tab moves into the dock that mark has to go, or the docked pane
+    // stays visibility:hidden and the right sidebar reads as a blank page.
+    function clearDockHidePane(sessionId) {
+      const root = sessionId === null ? document : document.querySelector(`[data-sidebar-right-session="${sessionId}"]`)
+      if (root === null) return
+      for (const pane of root.querySelectorAll('[data-dockkit-pane]')) {
+        if (pane.hasAttribute(WINDOW_HIDE_PANE_ATTR)) pane.removeAttribute(WINDOW_HIDE_PANE_ATTR)
+      }
+    }
+
+    // The host clears its opening flag on transitionend. A dock interrupts that
+    // transition, so the flag can stay set; the next tab layout change would
+    // then replay the slide-in. Settle it just before the tab close.
+    function settleRightBarOpening(sessionId) {
+      const panel = sessionId === null
+        ? null
+        : document.querySelector(`[data-sidebar-right-session="${sessionId}"][data-sidebar-right-panel]`)
+      if (panel === null || !panel.hasAttribute('data-sidebar-right-opening')) return false
+      try {
+        const event = typeof TransitionEvent === 'function'
+          ? new TransitionEvent('transitionend', { bubbles: true, propertyName: 'transform' })
+          : new Event('transitionend', { bubbles: true })
+        panel.dispatchEvent(event)
+        return true
+      } catch (error) {
+        report('[conversation-float] could not settle the right sidebar opening:', error)
+        return false
+      }
+    }
+
+    // Settle just before the host's own tab close click, so closing the
+    // plugin conversation tab cannot replay the opening slide-in.
+    function onTabCloseIntent(event) {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const close = target.closest('[data-dockkit-tab-close]')
+      if (close === null) return
+      const panel = close.closest('[data-sidebar-right-panel]')
+      if (panel === null) return
+      settleRightBarOpening(panel.getAttribute('data-sidebar-right-session'))
+    }
+
+    function chromeNow() {
       return { leftCollapsed: leftCollapsed(), rightExpanded: rightExpanded() }
     }
 
@@ -1090,13 +1075,13 @@
         return false
       }
       if (apply()) return
-      chromeApplyStop = untilFrame(() => {
+      chromeApplyStop = watchUntil(() => {
         if (chromeMatches(target)) return true
         const now = JSON.stringify(chromeNow())
         if (now === seen) stable += 1
         else { seen = now; stable = 0 }
         return stable >= 3 && apply()
-      }, null, 3000)
+      }, null, null, 400)
     }
 
      function chromeMatches(target) {
@@ -1109,12 +1094,101 @@
       return rightOk && leftOk
     }
 
-      function openFloatAtDefault() {
+      function nativeFloatTabId(panel) {
+      if (panel === null || panel === undefined) return null
+      const content = panel.getAttribute('data-dockkit-content')
+      if (typeof content === 'string' && content !== '') return content
+      const tab = panel.querySelector('[data-dockkit-tab]')
+      return tab === null ? null : tab.getAttribute('data-dockkit-tab')
+    }
+
+     function closeNativeFloat(panel) {
+      if (panel === null || !panel.isConnected) return false
+      const id = nativeFloatTabId(panel)
+      if (id !== null) {
+        try {
+          if (typeof sidebarRight?.hide === 'function') {
+            sidebarRight.hide(id)
+            return true
+          }
+        } catch (error) {
+          report('[conversation-float] could not close the native float:', error)
+        }
+      }
+      const close = panel.querySelector('[data-dockkit-float-close]')
+      if (close === null) return false
+      try {
+        close.click()
+        return true
+      } catch (error) {
+        report('[conversation-float] could not press the native float close:', error)
+        return false
+      }
+    }
+
+     function openFromNativeFloat(sessionId, panel) {
+      // Adopt the conversation before the native float goes away. Creating the
+      // window afterwards leaves the column in the middle column for a frame,
+      // which reads as the conversation flashing back to the conversation area.
+      nativeHandoffs.add(sessionId)
+      const win = ensureWindow(sessionId)
+      if (win === null) {
+        nativeHandoffs.delete(sessionId)
+        return
+      }
+      const box = panel.getBoundingClientRect()
+      if (box.width > 0 && box.height > 0) {
+        applyWindowRect(win, clampRect({
+          ...win.rect,
+          x: Math.round(box.left),
+          y: Math.round(box.top),
+        }))
+      }
+      showWindow(sessionId)
+      syncTaskbar()
+      const adopt = () => {
+        const column = movedColumn !== null && movedColumn.isConnected ? movedColumn : findColumn()
+        if (column === null || !column.isConnected) return false
+        if (win.body.contains(column)) return true
+        if (column.closest(`[${WINDOW_ATTR}]`) !== null) return false
+        try {
+          attachColumn(win.body)
+        } catch (error) {
+          report('[conversation-float] could not host the column in the new float:', error)
+          return false
+        }
+        return win.body.contains(column)
+      }
+      adopt()
+      closeNativeFloat(panel)
+      const settle = () => adopt()
+      const done = () => {
+        nativeHandoffs.delete(sessionId)
+        notifyState()
+        syncScrollbar(win)
+        healComposerSoon()
+        scheduleRescueSync()
+      }
+      const finish = () => {
+        if (settle()) { done(); return }
+        watchUntil(settle, done, done, 90)
+      }
+      if (panel.isConnected) watchUntil(() => !panel.isConnected, finish, finish, 80)
+      else finish()
+      notifyState()
+    }
+
+     function openFloatAtDefault() {
       const sessionId = liveSession()
       if (sessionId === null) return
       invokedThisRun.add(sessionId)
       if (tabIdFor(sessionId) !== null) {
-           if (floatPanel() === null) {
+        const panel = floatPanel()
+        if (panel !== null && panel.closest(`[${WINDOW_ATTR}]`) === null) {
+          openFromNativeFloat(sessionId, panel)
+          return
+        }
+           if (panel === null) {
             closeTabFor(sessionId)
                queueMicrotask(() => {
             try {
@@ -1142,6 +1216,14 @@
       const sessionId = liveSession()
       if (sessionId === null) return
       if (windows.has(sessionId)) {
+        const win = windows.get(sessionId)
+        const column = movedColumn !== null && movedColumn.isConnected ? movedColumn : findColumn()
+        const panel = floatPanel()
+        if (win !== undefined && panel !== null && panel.closest(`[${WINDOW_ATTR}]`) === null
+          && (column === null || !win.body.contains(column))) {
+          openFromNativeFloat(sessionId, panel)
+          return
+        }
         showWindow(sessionId)
         notifyState()
         return
@@ -1286,6 +1368,7 @@
      function closeTabFor(sessionId) {
       const id = tabIdFor(sessionId)
       if (id === null) return false
+      settleRightBarOpening(sessionId)
       try {
         if (typeof sidebarRight?.closeIn === 'function') sidebarRight.closeIn(sessionId, id)
         else sidebarRight?.hide?.(id)
@@ -1315,6 +1398,8 @@
       if (zone === 'right') {
         const shown = liveSession()
         if (shown === null) return
+        const leaving = windows.get(shown)
+        if (leaving !== undefined) restoreRects.set(shown, { ...leaving.rect })
         invokedThisRun.add(shown)
         const transiting = movedColumn
         if (transiting !== null) transiting.setAttribute(TRANSIT_ATTR, '')
@@ -1329,21 +1414,23 @@
           return
         }
         kickLayout(1)
-        untilFrame(
+        watchUntil(
           () => {
             const column = movedColumn
             if (column === null) return true
+            clearDockHidePane(shown)
             return column.closest('[data-rightbar-col]') !== null
           },
           () => {
             clearTransit()
+            clearDockHidePane(shown)
             const win = windows.get(shown)
             if (win === undefined) return
             if (movedColumn !== null && win.el.contains(movedColumn)) return
             destroyWindow(shown)
           },
-          1200,
           clearTransit,
+          60,
         )
         return
       }
@@ -1568,11 +1655,11 @@
     const WINDOW_BODY_ATTR = 'data-dsh-conversation-float-window-body'
     const WINDOW_GRIP_ATTR = 'data-dsh-conversation-float-window-grip'
     const WINDOW_RESIZE_ATTR = 'data-dsh-conversation-float-window-resize'
+    const WINDOW_EDGE_ATTR = 'data-dsh-conversation-float-window-edge'
     const WINDOW_SCROLLBAR_ATTR = 'data-dsh-conversation-float-window-scrollbar'
     const WINDOW_SCROLLBAR_THUMB_ATTR = 'data-dsh-conversation-float-window-scrollbar-thumb'
     const WINDOW_TITLE_ATTR = 'data-dsh-conversation-float-window-title'
     const WINDOW_HIDE_PANE_ATTR = 'data-dsh-conversation-float-hide-pane'
-     const windowRects = new Map()
      const contentEpochs = new Map()
     const epochListeners = new Set()
 
@@ -1594,6 +1681,8 @@
     }
 
      const windows = new Map()
+     const restoreRects = new Map()
+     const nativeHandoffs = new Set()
      const invokedThisRun = new Set()
      let windowZ = 700
     const WINDOW_Z_TOP = 900
@@ -1609,6 +1698,14 @@
     let group = null
     let groupMenu = null
     let groupEdges = null
+    let edgeSyncFrame = 0
+    function scheduleGroupEdgeSync() {
+      if (edgeSyncFrame !== 0) return
+      edgeSyncFrame = window.requestAnimationFrame(() => {
+        edgeSyncFrame = 0
+        if (group !== null && group.seats.size > 0) syncGroupEdges()
+      })
+    }
     let groupCloseTimer = null
     let groupNotice = ''
     let groupNoticeTimer = null
@@ -1774,6 +1871,12 @@
         }
         applyWindowRect(win, rect)
       }
+      if (group.seats.size === 0) {
+        group.x = 0.5
+        group.y = 0.5
+        syncGroupEdges()
+        return false
+      }
       syncGroupEdges(laid)
       return true
     }
@@ -1788,6 +1891,10 @@
         return false
       }
       g.seats.delete(sessionId)
+      if (g.seats.size === 0) {
+        g.x = 0.5
+        g.y = 0.5
+      }
       g.seats.set(sessionId, { cells: groupCellsOf(mode, cellId).slice() })
       showWindow(sessionId)
       applyGroupLayout()
@@ -1795,19 +1902,58 @@
       return true
     }
 
-    function groupEdgeActive(laid, axis) {
-      if (group === null || group.seats.size === 0) return false
-      if (group.mode === 'halves') return axis === 'v'
-      const tl = groupCellOwner('tl') !== null
-      const tr = groupCellOwner('tr') !== null
-      const bl = groupCellOwner('bl') !== null
-      const br = groupCellOwner('br') !== null
-      if (axis === 'v') {
-        if ((tl || bl) && (tr || br)) return true
-        return (tl && bl) || (tr && br)
+    function groupEdgeSpan(laid, axis) {
+      if (group === null || group.seats.size === 0) return null
+      if (group.mode === 'halves') {
+        if (axis !== 'v') return null
+        return { at: laid.splitX, start: laid.area.y, length: laid.area.height }
       }
-      if ((tl || tr) && (bl || br)) return true
-      return (tl && tr) || (bl && br)
+      const has = (cell) => groupCellOwner(cell) !== null
+      if (axis === 'v') {
+        let top = null
+        let bottom = null
+        if (has('tl')) {
+          top = laid.quad.tl.y
+          bottom = Math.max(bottom === null ? -Infinity : bottom, laid.splitY)
+        }
+        if (has('bl')) {
+          top = Math.min(top === null ? Infinity : top, laid.splitY)
+          bottom = Math.max(bottom === null ? -Infinity : bottom, laid.splitY + laid.quad.bl.height)
+        }
+        if (has('tr')) {
+          top = Math.min(top === null ? Infinity : top, laid.quad.tr.y)
+          bottom = Math.max(bottom === null ? -Infinity : bottom, laid.splitY)
+        }
+        if (has('br')) {
+          top = Math.min(top === null ? Infinity : top, laid.splitY)
+          bottom = Math.max(bottom === null ? -Infinity : bottom, laid.splitY + laid.quad.br.height)
+        }
+        if (top === null || bottom === null) return null
+        return { at: laid.splitX, start: top, length: bottom - top }
+      }
+      if (axis === 'h') {
+        let left = null
+        let right = null
+        if (has('tl')) {
+          left = laid.quad.tl.x
+          right = Math.max(right === null ? -Infinity : right, laid.splitX)
+        }
+        if (has('tr')) {
+          left = Math.min(left === null ? Infinity : left, laid.splitX)
+          right = Math.max(right === null ? -Infinity : right, laid.splitX + laid.quad.tr.width)
+        }
+        if (has('bl')) {
+          left = Math.min(left === null ? Infinity : left, laid.quad.bl.x)
+          right = Math.max(right === null ? -Infinity : right, laid.splitX)
+        }
+        if (has('br')) {
+          left = Math.min(left === null ? Infinity : left, laid.splitX)
+          right = Math.max(right === null ? -Infinity : right, laid.splitX + laid.quad.br.width)
+        }
+        if (left === null || right === null) return null
+        return { at: laid.splitY, start: left, length: right - left }
+      }
+      return null
     }
 
     function makeGroupEdge(axis) {
@@ -1850,6 +1996,8 @@
           moved: false,
         }
         el.setAttribute('data-dragging', '')
+        el.style.clipPath = ''
+        el.style.display = ''
         el.style.willChange = 'transform'
         try { el.setPointerCapture(event.pointerId) } catch {   }
         event.preventDefault()
@@ -1883,10 +2031,63 @@
         el.style.willChange = ''
         el.removeAttribute('data-dragging')
         if (moved) applyGroupLayout()
+        else syncGroupEdges()
       }
       el.addEventListener('pointerup', stop)
       el.addEventListener('pointercancel', stop)
       return { el }
+    }
+
+    function edgeSegments(span, axis) {
+      if (span === null || span.length <= 4) return []
+      const from = span.start
+      const to = span.start + span.length
+      const covers = []
+      for (const [id, win] of windows) {
+        if (group !== null && group.seats.has(id)) continue
+        if (win.el.hidden) continue
+        const rect = win.el.getBoundingClientRect()
+        if (rect.width <= 0 || rect.height <= 0) continue
+        if (axis === 'v') {
+          if (rect.right < span.at - 4 || rect.left > span.at + 4) continue
+          covers.push([rect.top, rect.bottom])
+        } else {
+          if (rect.bottom < span.at - 4 || rect.top > span.at + 4) continue
+          covers.push([rect.left, rect.right])
+        }
+      }
+      let segments = [[from, to]]
+      for (const [coverStart, coverEnd] of covers) {
+        const next = []
+        for (const [start, end] of segments) {
+          if (coverEnd <= start || coverStart >= end) {
+            next.push([start, end])
+            continue
+          }
+          if (coverStart > start) next.push([start, Math.min(coverStart, end)])
+          if (coverEnd < end) next.push([Math.max(coverEnd, start), end])
+        }
+        segments = next
+      }
+      return segments.filter(([start, end]) => end - start > 3)
+    }
+
+    function applyEdgeClip(el, axis, span, segments) {
+      if (segments.length === 0) {
+        el.style.clipPath = ''
+        el.style.display = 'none'
+        return
+      }
+      el.style.display = ''
+      const parts = []
+      for (const [start, end] of segments) {
+        const a = Math.max(0, start - span.start)
+        const b = Math.min(span.length, end - span.start)
+        if (b - a <= 0) continue
+        if (axis === 'v') parts.push('M0 ' + a + ' H8 V ' + b + ' H0 Z')
+        else parts.push('M' + a + ' 0 V 8 H ' + b + ' V 0 Z')
+      }
+      el.style.clipPath = parts.length === 0 ? 'path("M0 0 Z")' : 'path("' + parts.join(' ') + '")'
     }
 
     function syncGroupEdges(precomputed = null) {
@@ -1897,18 +2098,29 @@
         }
         return
       }
+      if (groupEdges !== null && (groupEdges.v.el.hasAttribute('data-dragging') || groupEdges.h.el.hasAttribute('data-dragging'))) return
       const laid = precomputed === null ? groupLayout() : precomputed
       if (groupEdges === null) groupEdges = { v: makeGroupEdge('v'), h: makeGroupEdge('h') }
+      const vs = groupEdgeSpan(laid, 'v')
       const v = groupEdges.v.el
-      v.style.display = groupEdgeActive(laid, 'v') ? '' : 'none'
-      v.style.left = (laid.splitX - 4) + 'px'
-      v.style.top = laid.area.y + 'px'
-      v.style.height = laid.area.height + 'px'
+      if (vs === null) {
+        v.style.display = 'none'
+      } else {
+        v.style.left = (vs.at - 4) + 'px'
+        v.style.top = vs.start + 'px'
+        v.style.height = vs.length + 'px'
+        applyEdgeClip(v, 'v', vs, edgeSegments(vs, 'v'))
+      }
+      const hs = groupEdgeSpan(laid, 'h')
       const hz = groupEdges.h.el
-      hz.style.display = groupEdgeActive(laid, 'h') ? '' : 'none'
-      hz.style.left = laid.area.x + 'px'
-      hz.style.top = (laid.splitY - 4) + 'px'
-      hz.style.width = laid.area.width + 'px'
+      if (hs === null) {
+        hz.style.display = 'none'
+      } else {
+        hz.style.left = hs.start + 'px'
+        hz.style.top = (hs.at - 4) + 'px'
+        hz.style.width = hs.length + 'px'
+        applyEdgeClip(hz, 'h', hs, edgeSegments(hs, 'h'))
+      }
     }
 
     function buildGroupMenu() {
@@ -1932,13 +2144,16 @@
       const title = document.createElement('div')
       title.className = 'dsw-group-title'
       title.textContent = t('groupTitle')
-      const hint = document.createElement('div')
-      hint.className = 'dsw-group-hint'
-      hint.textContent = groupNotice !== '' ? groupNotice : t('groupHint')
       el.appendChild(title)
-      el.appendChild(hint)
+      // The static pick-cell hint is gone; only transient group notices remain.
+      if (groupNotice !== '') {
+        const notice = document.createElement('div')
+        notice.className = 'dsw-group-hint'
+        notice.textContent = groupNotice
+        el.appendChild(notice)
+      }
 
-      const makeCell = (mode, cellId, label) => {
+      const makeCell = (mode, cellId) => {
         const state = groupCellState(mode, cellId, mine)
         const button = document.createElement('button')
         button.type = 'button'
@@ -1951,11 +2166,7 @@
         button.disabled = !state.free
         const fullName = state.owner === null ? '' : (sessionTitle(state.owner) ?? t('floatTitle'))
         const name = state.owner === null ? '' : groupTitleOf(state.owner)
-        button.title = button.disabled ? t('groupBlocked') : fullName !== '' ? fullName : label
-        const caption = document.createElement('span')
-        caption.className = 'dsw-group-cell-label'
-        caption.textContent = label
-        button.appendChild(caption)
+        button.title = button.disabled ? t('groupBlocked') : fullName
         if (name !== '') {
           const note = document.createElement('span')
           note.className = 'dsw-group-cell-note'
@@ -1970,26 +2181,22 @@
         return button
       }
 
-      const section = (mode, labelKey, cells) => {
-        const box = document.createElement('div')
-        box.className = 'dsw-group-section'
-        const heading = document.createElement('div')
-        heading.className = 'dsw-group-section-title'
-        heading.textContent = t(labelKey)
+      const makeDiagram = (mode, cells) => {
         const diagram = document.createElement('div')
         diagram.className = 'dsw-group-diagram'
         diagram.setAttribute('data-mode', mode)
-        for (const [cellId, cellLabel] of cells) diagram.appendChild(makeCell(mode, cellId, cellLabel))
-        box.appendChild(heading)
-        box.appendChild(diagram)
-        el.appendChild(box)
+        for (const cellId of cells) diagram.appendChild(makeCell(mode, cellId))
+        return diagram
       }
 
-      section('halves', 'groupHalves', [['l', t('groupLeft')], ['r', t('groupRight')]])
-      section('quad', 'groupQuad', [
-        ['tl', t('groupTL')], ['tr', t('groupTR')],
-        ['bl', t('groupBL')], ['br', t('groupBR')],
-      ])
+      const options = document.createElement('div')
+      options.className = 'dsw-group-options'
+      options.appendChild(makeDiagram('halves', ['l', 'r']))
+      const divider = document.createElement('div')
+      divider.className = 'dsw-group-divider'
+      options.appendChild(divider)
+      options.appendChild(makeDiagram('quad', ['tl', 'tr', 'bl', 'br']))
+      el.appendChild(options)
 
       if (mine !== null && groupSeat(mine) !== null) {
         const release = document.createElement('button')
@@ -2141,17 +2348,6 @@
       group = null
     }
 
-    function readWindowRect(sessionId) {
-      const rect = windowRects.get(sessionId)
-      if (rect === undefined) return null
-      return { ...rect }
-    }
-
-    function writeWindowRect(sessionId, rect) {
-      windowRects.set(sessionId, { ...rect })
-      capSessionMap(windowRects, 64)
-    }
-
       function windowTopInset() {
       const root = getComputedStyle(document.documentElement)
       for (const name of ['--dsh-windows-titlebar-height', '--dsh-frame-top-clearance']) {
@@ -2203,6 +2399,7 @@
       win.appliedRect = { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
       win.rect = rect
       placeResizer(win)
+      scheduleGroupEdgeSync()
     }
 
      function placeResizer(win) {
@@ -2411,6 +2608,8 @@
     function ensureWindow(sessionId) {
       const existing = windows.get(sessionId)
       if (existing !== undefined) return existing
+      const remembered = restoreRects.get(sessionId)
+      if (remembered !== undefined) restoreRects.delete(sessionId)
       const root = document.getElementById('root')
       if (root === null) return null
       const el = document.createElement('div')
@@ -2431,6 +2630,12 @@
       body.setAttribute(WINDOW_BODY_ATTR, '')
       const resizer = document.createElement('div')
       resizer.setAttribute(WINDOW_RESIZE_ATTR, '')
+      const edges = {}
+      for (const side of ['n', 'e', 's', 'w']) {
+        const edge = document.createElement('div')
+        edge.setAttribute(WINDOW_EDGE_ATTR, side)
+        edges[side] = edge
+      }
       header.appendChild(title)
         const chip = switchChip(() => switchToWindow(sessionId))
       header.appendChild(chip)
@@ -2445,12 +2650,13 @@
       el.appendChild(header)
       el.appendChild(body)
       el.appendChild(scrollbar)
+      for (const side of ['n', 'e', 's', 'w']) el.appendChild(edges[side])
       el.appendChild(resizer)
       el.hidden = true
       root.appendChild(el)
       const win = {
-        el, body, title, header, resizer, scrollbar, scrollThumb, switchChip: chip,
-        rect: readWindowRect(sessionId) ?? defaultWindowRect(),
+        el, body, title, header, resizer, edges, scrollbar, scrollThumb, switchChip: chip,
+        rect: remembered ?? defaultWindowRect(),
         groupHeld: false,
       }
       windows.set(sessionId, win)
@@ -2458,6 +2664,7 @@
       placeResizer(win)
       bindScrollbar(win)
       bindWindowDrag(sessionId, win)
+      bindWindowEdges(sessionId, win)
         win.stopBandDrag = trackPanelDrag(el, sessionId)
       refreshSwitchChips()
          queueMicrotask(syncTaskbar)
@@ -2492,7 +2699,6 @@
       const drop = () => {
         if (grab === null) return
         grab = null
-        writeWindowRect(sessionId, win.rect)
       }
       win.header.addEventListener('pointerup', drop)
       win.header.addEventListener('pointercancel', drop)
@@ -2524,10 +2730,63 @@
       const settled = () => {
         if (sizing === null) return
         sizing = null
-        writeWindowRect(sessionId, win.rect)
       }
       win.resizer.addEventListener('pointerup', settled)
       win.resizer.addEventListener('pointercancel', settled)
+    }
+
+    function bindWindowEdges(sessionId, win) {
+      for (const side of ['n', 'e', 's', 'w']) {
+        const edge = win.edges?.[side]
+        if (edge === undefined || edge === null) continue
+        let sizing = null
+        edge.addEventListener('pointerdown', (event) => {
+          if (event.button !== 0) return
+          closeGroupMenu()
+          sizing = { x: event.clientX, y: event.clientY, rect: { ...win.rect }, moved: false }
+          try { edge.setPointerCapture(event.pointerId) } catch {   }
+          event.preventDefault()
+          event.stopPropagation()
+        })
+        edge.addEventListener('pointermove', (event) => {
+          if (sizing === null) return
+          const dx = event.clientX - sizing.x
+          const dy = event.clientY - sizing.y
+          if (!sizing.moved && (Math.abs(dx) > 2 || Math.abs(dy) > 2)) {
+            sizing.moved = true
+            releaseGroupSeat(sessionId)
+          }
+          applyWindowRect(win, clampRect(resizeWindowRect(sizing.rect, side, dx, dy)))
+        })
+        const settled = () => {
+          if (sizing === null) return
+          sizing = null
+        }
+        edge.addEventListener('pointerup', settled)
+        edge.addEventListener('pointercancel', settled)
+      }
+    }
+
+    function resizeWindowRect(rect, side, dx, dy) {
+      const top = windowTopInset()
+      let x = rect.x
+      let y = rect.y
+      let width = rect.width
+      let height = rect.height
+      if (side === 'e') {
+        width = Math.min(Math.max(320, rect.width + dx), Math.max(320, window.innerWidth - rect.x))
+      } else if (side === 'w') {
+        const right = Math.min(rect.x + rect.width, window.innerWidth)
+        width = Math.min(Math.max(320, rect.width - dx), Math.max(320, right))
+        x = right - width
+      } else if (side === 's') {
+        height = Math.min(Math.max(240, rect.height + dy), Math.max(240, window.innerHeight - rect.y))
+      } else if (side === 'n') {
+        const bottom = Math.max(rect.y + rect.height, top + 240)
+        height = Math.min(Math.max(240, rect.height - dy), Math.max(240, bottom - top))
+        y = bottom - height
+      }
+      return { x, y, width, height }
     }
 
      function currentPanel() {
@@ -2568,7 +2827,7 @@
       refreshSwitchChips()
            if (page !== null) return
       let lastSeen = '__start__'
-      untilFrame(() => {
+      watchUntil(() => {
         const column = findColumn()
         const shown = column === null ? null : columnSession(column)
         if (shown !== lastSeen) {
@@ -2577,7 +2836,7 @@
           refreshSwitchChips()
         }
         return shown === sessionId
-      }, null, 2500)
+      }, null, null, 200)
     }
 
     function showWindow(sessionId) {
@@ -2585,6 +2844,7 @@
       if (win === null) return null
       win.el.hidden = false
       raiseWindow(sessionId)
+      scheduleGroupEdgeSync()
          try {
         const active = document.activeElement
         if (active === null || !win.el.contains(active)) win.el.focus({ preventScroll: true })
@@ -2620,16 +2880,18 @@
       if (win === undefined) return
       releaseGroupSeat(sessionId)
       win.el.hidden = true
+      scheduleGroupEdgeSync()
          if (liveSession() === sessionId) {
-        untilFrame(() => {
+        watchUntil(() => {
           const column = findColumn()
           return column !== null && column.isConnected && column.closest(`[${WINDOW_ATTR}]`) === null
-        }, healComposerSoon, 1200)
+        }, healComposerSoon, null, 40)
       }
       refreshSwitchChips()
     }
 
     function destroyWindow(sessionId) {
+      if (nativeHandoffs.has(sessionId)) return
       const win = windows.get(sessionId)
       if (win === undefined) return
       if (groupMenu !== null && !groupMenu.el.hidden && groupMenu.anchor !== null) {
@@ -2648,6 +2910,7 @@
         win.stopScrollWatch = null
       }
       win.el.remove()
+      scheduleGroupEdgeSync()
       queueMicrotask(syncTaskbar)
       refreshSwitchChips()
       scheduleRescueSync()
@@ -2666,7 +2929,13 @@
     }
 
      function closeWindow(sessionId) {
+      restoreRects.delete(sessionId)
       const id = tabIdFor(sessionId)
+      if (id === null && windows.has(sessionId)) {
+        destroyWindow(sessionId)
+        if (liveSession() === sessionId) healComposerSoon()
+        return
+      }
       if (id !== null) {
         try {
           if (typeof sidebarRight?.closeIn === 'function') sidebarRight.closeIn(sessionId, id)
@@ -2675,14 +2944,14 @@
           report('[conversation-float] could not close the tab:', error)
         }
       }
-        untilFrame(
+        watchUntil(
         () => !windows.has(sessionId),
         () => { if (liveSession() === sessionId) healComposerSoon() },
-        600,
         () => {
           if (windows.has(sessionId)) destroyWindow(sessionId)
           if (liveSession() === sessionId) healComposerSoon()
         },
+        30,
       )
     }
 
@@ -2843,7 +3112,7 @@
 
      function rescueDocked(sessionId) {
          switchToWindow(sessionId, false)
-      untilFrame(
+      watchUntil(
         () => {
           const column = findColumn()
           return column !== null && columnSession(column) === sessionId
@@ -2852,11 +3121,11 @@
           expandBarFor(sessionId)
           scheduleRescueSync()
         },
-        2000,
         () => {
           expandBarFor(sessionId)
           scheduleRescueSync()
         },
+        60,
       )
     }
 
@@ -3012,6 +3281,14 @@
   cursor: nwse-resize; touch-action: none; pointer-events: auto;
   background: linear-gradient(135deg, transparent 50%, var(--dsw-alias-border-l3, rgba(0, 0, 0, .22)) 50%);
 }
+[data-dsh-conversation-float-window-edge] {
+  position: absolute; z-index: 49; touch-action: none; pointer-events: auto;
+}
+[data-dsh-conversation-float-window-edge="n"] { left: 0; right: 0; top: 0; height: 6px; cursor: ns-resize; }
+[data-dsh-conversation-float-window-edge="s"] { left: 0; right: 0; bottom: 0; height: 6px; cursor: ns-resize; }
+[data-dsh-conversation-float-window-edge="w"] { top: 0; bottom: 0; left: 0; width: 6px; cursor: ew-resize; }
+[data-dsh-conversation-float-window-edge="e"] { top: 0; bottom: 0; right: 0; width: 6px; cursor: ew-resize; }
+[data-dsh-conversation-float-group-held] [data-dsh-conversation-float-window-edge] { pointer-events: none; }
 [data-dsh-conversation-float-hide-pane] {
   visibility: hidden !important;
   pointer-events: none !important;
@@ -3036,7 +3313,7 @@
 }
 
 .dsw-group-menu {
-  position: fixed; z-index: 970; width: 258px; box-sizing: border-box;
+  position: fixed; z-index: 970; width: 210px; box-sizing: border-box;
   padding: 11px; border-radius: 12px;
   background: var(--dsw-alias-bg-base, #fff);
   border: 1px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, .14));
@@ -3050,13 +3327,17 @@
   margin: 3px 0 8px; font-size: 11px;
   color: var(--dsw-alias-label-secondary, #6b7280);
 }
-.dsw-group-section { margin-top: 8px; }
-.dsw-group-section-title {
-  margin-bottom: 5px; font-size: 11px;
-  color: var(--dsw-alias-label-secondary, #6b7280);
+.dsw-group-options { display: flex; align-items: stretch; gap: 10px; margin-top: 6px; }
+.dsw-group-diagram {
+  flex: 1 1 0; min-width: 0; height: 80px;
+  display: grid; gap: 4px; grid-template-columns: 1fr 1fr;
 }
-.dsw-group-diagram { display: grid; gap: 4px; grid-template-columns: 1fr 1fr; }
+.dsw-group-diagram[data-mode="halves"] { grid-template-rows: 80px; }
 .dsw-group-diagram[data-mode="quad"] { grid-template-rows: 38px 38px; }
+.dsw-group-divider {
+  flex: none; width: 1px; margin: 2px 0;
+  background: var(--dsw-alias-border-l3, rgba(0, 0, 0, .14));
+}
 .dsw-group-cell {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 1px; min-width: 0; min-height: 38px; padding: 3px 5px; box-sizing: border-box; overflow: hidden;
@@ -3074,7 +3355,6 @@
   background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4d6bfe) 12%, transparent);
 }
 .dsw-group-cell.is-blocked, .dsw-group-cell:disabled { opacity: .4; cursor: not-allowed; }
-.dsw-group-cell-label { font-weight: 600; }
 .dsw-group-cell-note {
   display: block; width: 100%; max-width: 100%;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -3253,6 +3533,8 @@
             setFloating(win !== undefined)
             setPortalTarget(win === undefined ? null : win.body)
           } else {
+            const dockPane = el.closest('[data-dockkit-pane]')
+            if (dockPane !== null && dockPane.hasAttribute(WINDOW_HIDE_PANE_ATTR)) dockPane.removeAttribute(WINDOW_HIDE_PANE_ATTR)
             if (win !== undefined) {
                  destroyWindow(sessionId)
               win = undefined
@@ -3383,7 +3665,7 @@
       inject: ['slots', 'locale'],
       apply(ctx) {
         ctxRef = ctx
-          try { window.__dshFloatBuild = 'nosnapshot-0.3.5' } catch {   }
+          try { window.__dshFloatBuild = 'handoff-0.3.6' } catch {   }
         ctx.effect(() => {
           try {
             return ctx.locale.register(NS, Object.fromEntries(LOCALES.map((id) => [id, { title: COPY[id].floatTitle, description: COPY[id].description }])))
@@ -3413,6 +3695,7 @@
         ctx.effect(() => {
           window.addEventListener('keydown', escapeOnKey, true)
           document.addEventListener('click', taskbarRowPress, true)
+          document.addEventListener('pointerdown', onTabCloseIntent, true)
             const onGroupOutside = (event) => {
             if (groupMenu === null || groupMenu.el.hidden) return
             const target = event.target
@@ -3439,6 +3722,7 @@
             window.removeEventListener('keydown', escapeOnKey, true)
             window.removeEventListener('keydown', onBarKey, true)
             document.removeEventListener('click', taskbarRowPress, true)
+            document.removeEventListener('pointerdown', onTabCloseIntent, true)
             document.removeEventListener('pointerdown', onGroupOutside, true)
             window.removeEventListener('pointerdown', onHand, true)
           }
@@ -3454,7 +3738,7 @@
         }
          for (const el of document.querySelectorAll('[data-dsh-conversation-float-core-tab]')) el.removeAttribute('data-dsh-conversation-float-core-tab')
         setChromeless(false)
-           untilFrame(
+           watchUntil(
           () => {
             const live = liveSession()
             return live !== null && tabIdFor(live) !== null
@@ -3463,7 +3747,8 @@
             clearRestoredDock(liveSession())
             scheduleRescueSync()
           },
-          3000,
+          null,
+          200,
         )
         scheduleRescueSync()
 
@@ -3545,9 +3830,6 @@
         window.__dshSessionWindow = {
           open: openFloating,
           findColumn,
-          bands,
-           moveRight: () => drop('right'),
-          moveCentre: () => drop('centre'),
            switchTo: (id) => switchToWindow(id),
            diag() {
             const column = movedColumn
@@ -3570,36 +3852,16 @@
               scanned: scanned === null ? null : columnSession(scanned),
               columns: document.querySelectorAll('[data-conversation-session]').length,
               windows: windows.size,
-              group: group === null ? null : {
-                mode: group.mode,
-                x: Math.round(group.x * 1000) / 1000,
-                y: Math.round(group.y * 1000) / 1000,
-                seats: [...group.seats].map(([id, seat]) => ({ id, cells: seat.cells.slice() })),
-                edges: groupEdges === null ? null : {
-                  v: groupEdges.v.el.style.display !== 'none',
-                  h: groupEdges.h.el.style.display !== 'none',
-                },
-              },
-              rescue: {
-                rows: rescueRows.size,
-                sessions: [...rescueRows.keys()],
-                cleared: [...restoredCleared],
-              },
               invoked: [...invokedThisRun],
               compat: compatReport(),
               lastError: window.__dshFloatLastError ?? null,
-              waits: pendingWaits.size,
+              waits: waiters.size,
             }
           },
            get chips() {
             const out = {}
             for (const [id, win] of windows) out[id] = win.switchChip === undefined ? null : !win.switchChip.hidden && win.switchChip.textContent
             return { top: topWindow(), live: liveSession(), shown: out }
-          },
-          get preview() {
-            return preview === null || preview.zone === null
-              ? null
-              : { zone: preview.zone, own: preview.own, label: preview.label.textContent }
           },
           get moved() {
             return movedColumn !== null
@@ -3609,7 +3871,7 @@
           },
         }
             if (!floatDebugEnabled()) {
-          for (const key of ['open', 'moveRight', 'moveCentre', 'switchTo']) {
+          for (const key of ['open', 'switchTo']) {
             delete window.__dshSessionWindow[key]
           }
         }
@@ -3645,8 +3907,8 @@
             return kinds + '|' + (document.querySelector('[data-conversation-session]') === null ? 'none' : 'conversation')
           }
           let seen = shape()
-          let lastKick = 0
           const observer = new MutationObserver((records) => {
+            flushWatchers()
             let interesting = false
             for (const record of records) {
               if (record.type !== 'childList') continue
@@ -3657,12 +3919,22 @@
               if (interesting) break
             }
             if (!interesting) return
-            const now = Date.now()
-            if (now - lastKick < 200) return
+            if (!mainPanelOpen() && windows.size > 0 && (movedColumn === null || !movedColumn.isConnected)) {
+              // 会话页已在前台，但这个会话的列还没回到它自己的浮窗：
+              // 在本次微任务（绘制之前）立即接管，避免中栏露出会话页一帧。
+              // 判断只看 DOM 与窗口状态，没有任何时限。
+              const col = findColumn()
+              const sid = col === null ? null : columnSession(col)
+              if (sid !== null && windows.has(sid)) {
+                seen = shape()
+                notifyLayout()
+                kickLayout(1)
+                return
+              }
+            }
             const next = shape()
             if (next === seen) return
             seen = next
-            lastKick = now
             kickLayout(1)
           })
           observer.observe(document.body, { childList: true, subtree: true })
