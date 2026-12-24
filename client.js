@@ -397,6 +397,8 @@
       const column = findColumn()
       if (column === null || container === null) return null
         if (column.contains(container)) return null
+      const movingSession = columnSession(column)
+      if (movingSession !== null) rememberScroller(column.querySelector('[data-conversation-scroll]'))
         if (!keepHome || movedFrom === null) {
         const parent = column.parentNode
            const fromHost = parent !== null && typeof parent.closest === 'function'
@@ -423,6 +425,7 @@
       }
       column.removeAttribute(TRANSIT_ATTR)
       noteColumnMoved()
+      if (movingSession !== null) scheduleScrollRestore([movingSession])
       const ownPanel = floatPanel()
       if (ownPanel !== null) ownPanel.setAttribute(OWN_FLOAT_ATTR, '')
 
@@ -633,6 +636,11 @@
       }
       const column = movedColumn
       const home = movedFrom
+      const leavingSession = column === null ? null : columnSession(column)
+      if (leavingSession !== null) {
+        rememberScroller(column.querySelector('[data-conversation-scroll]'))
+        scheduleScrollRestore([leavingSession])
+      }
       if (column !== null) column.removeAttribute(COLUMN_ATTR)
       movedColumn = null
       movedFrom = null
@@ -773,6 +781,10 @@
       try {
            const stop = selection.subscribe(() => {
              if (token !== followToken) return
+             cancelPendingScrollRestores()
+             const scrollIds = captureVisibleScrolls(true)
+             revealMinimisedForSelection()
+             scheduleScrollRestore(scrollIds)
              kickLayout()
            })
            followStop = typeof stop === 'function' ? stop : null
@@ -1207,6 +1219,8 @@
      function openFloating() {
       const sessionId = liveSession()
       if (sessionId === null) return
+      cancelPendingScrollRestores()
+      captureVisibleScrolls()
       if (windows.has(sessionId)) {
         const win = windows.get(sessionId)
         const column = movedColumn !== null && movedColumn.isConnected ? movedColumn : findColumn()
@@ -1678,6 +1692,128 @@
      const invokedThisRun = new Set()
      let windowZ = 700
     const WINDOW_Z_TOP = 900
+
+    const scrollMemo = new Map()
+    const pendingScrollRestores = new Map()
+
+    function visibleScroller(scroller) {
+      if (!(scroller instanceof HTMLElement) || !scroller.isConnected) return false
+      if (scroller.closest('[hidden], [aria-hidden="true"]') !== null) return false
+      const box = scroller.getBoundingClientRect()
+      return box.width > 0 && box.height > 0
+    }
+
+    function mainScrollerFor(sessionId) {
+      for (const root of document.querySelectorAll('[data-conversation-session]')) {
+        if (root.getAttribute('data-conversation-session') !== sessionId) continue
+        if (root.closest(`[${WINDOW_ATTR}]`) !== null) continue
+        const scroller = root.querySelector('[data-conversation-scroll]')
+        if (visibleScroller(scroller)) return scroller
+      }
+      return null
+    }
+
+    function sessionScroller(sessionId) {
+      if (sessionId === null) return null
+      const win = windows.get(sessionId)
+      if (win !== undefined) {
+        if (win.el.hidden) return null
+        const scroller = win.body.querySelector('[data-conversation-scroll]')
+        return visibleScroller(scroller) ? scroller : null
+      }
+      return mainScrollerFor(sessionId)
+    }
+
+    function rememberScroller(scroller) {
+      if (!visibleScroller(scroller)) return false
+      const root = scroller.closest('[data-conversation-session]')
+      const sessionId = root === null ? null : root.getAttribute('data-conversation-session')
+      if (sessionId === null || sessionId === '') return false
+      if (pendingScrollRestores.has(sessionId)) return false
+      const max = Math.max(0, scroller.scrollHeight - scroller.clientHeight)
+      const top = Math.max(0, Math.min(scroller.scrollTop, max))
+      scrollMemo.set(sessionId, { top, bottom: max > 0 && top >= max - 1.5 })
+      if (scrollMemo.size > 128) {
+        const oldest = scrollMemo.keys().next()
+        if (!oldest.done) scrollMemo.delete(oldest.value)
+      }
+      return true
+    }
+
+    function captureSessionScroll(sessionId) {
+      const scroller = sessionScroller(sessionId)
+      return scroller !== null && rememberScroller(scroller)
+    }
+
+    function captureVisibleScrolls(keepExisting = false) {
+      const captured = []
+      const add = (sessionId) => {
+        if (captured.includes(sessionId)) return
+        if (sessionScroller(sessionId) === null) return
+        if (keepExisting && scrollMemo.has(sessionId)) {
+          captured.push(sessionId)
+          return
+        }
+        if (captureSessionScroll(sessionId)) captured.push(sessionId)
+      }
+      for (const sessionId of windows.keys()) add(sessionId)
+      const seen = new Set(captured)
+      for (const root of document.querySelectorAll('[data-conversation-session]')) {
+        if (root.closest(`[${WINDOW_ATTR}]`) !== null) continue
+        const sessionId = root.getAttribute('data-conversation-session')
+        if (sessionId === null || sessionId === '' || seen.has(sessionId)) continue
+        const before = captured.length
+        add(sessionId)
+        if (captured.length > before) seen.add(sessionId)
+      }
+      return captured
+    }
+
+    function onConversationScroll(event) {
+      const target = event.target
+      if (!(target instanceof HTMLElement)) return
+      if (!target.matches('[data-conversation-scroll]')) return
+      const root = target.closest('[data-conversation-session]')
+      const sessionId = root === null ? null : root.getAttribute('data-conversation-session')
+      if (sessionId === null || sessionId === '') return
+      const pending = pendingScrollRestores.get(sessionId)
+      if (pending !== undefined) {
+        restoreScrollPosition(sessionId, pending.pos)
+        return
+      }
+      rememberScroller(target)
+    }
+
+    function restoreScrollPosition(sessionId, pos) {
+      if (pos === undefined) return
+      const scroller = sessionScroller(sessionId)
+      if (scroller === null) return
+      const max = Math.max(0, scroller.scrollHeight - scroller.clientHeight)
+      if (max <= 0) return
+      const target = pos.bottom ? max : Math.min(pos.top, max)
+      if (Math.abs(scroller.scrollTop - target) > 0.5) scroller.scrollTop = target
+    }
+
+    function restorePendingScrolls() {
+      if (pendingScrollRestores.size === 0) return
+      for (const [sessionId, state] of [...pendingScrollRestores]) {
+        restoreScrollPosition(sessionId, state.pos)
+      }
+    }
+
+    function cancelPendingScrollRestores() {
+      pendingScrollRestores.clear()
+    }
+
+    function scheduleScrollRestore(sessionIds = null) {
+      const ids = sessionIds === null ? [...scrollMemo.keys()] : sessionIds
+      for (const sessionId of ids) {
+        const pos = scrollMemo.get(sessionId)
+        if (pos === undefined) continue
+        pendingScrollRestores.set(sessionId, { pos: { ...pos } })
+      }
+      restorePendingScrolls()
+    }
 
     const GROUP_MENU_ATTR = 'data-dsh-conversation-float-group-menu'
     const GROUP_EDGE_ATTR = 'data-dsh-conversation-float-group-edge'
@@ -2765,6 +2901,8 @@
     }
 
      function switchToWindow(sessionId, keepPage = true) {
+      cancelPendingScrollRestores()
+      const scrollIds = captureVisibleScrolls()
       const page = keepPage && mainPanelOpen() ? currentPanel() : null
       let switched = false
       let threw = false
@@ -2789,6 +2927,7 @@
           if (!threw) report('[conversation-float] no uiWorkspace service to switch the Session')
         return
       }
+      scheduleScrollRestore(scrollIds)
       raiseWindow(sessionId)
            notifyLayout()
       refreshSwitchChips()
@@ -2821,7 +2960,19 @@
         syncScrollbar(win)
         scheduleRescueSync()
       })
+      scheduleScrollRestore([sessionId])
       return win
+    }
+
+    function revealMinimisedForSelection() {
+      if (pendingMinimise) return false
+      const sessionId = selectedSession()
+      if (sessionId === null) return false
+      const win = windows.get(sessionId)
+      if (win === undefined || !win.el.hidden) return false
+      showWindow(sessionId)
+      notifyState()
+      return true
     }
 
      function minimiseWindow(sessionId) {
@@ -2845,7 +2996,9 @@
     function hideWindow(sessionId) {
       const win = windows.get(sessionId)
       if (win === undefined) return
+      cancelPendingScrollRestores()
       releaseGroupSeat(sessionId)
+      captureSessionScroll(sessionId)
       win.el.hidden = true
       scheduleGroupEdgeSync()
          if (liveSession() === sessionId) {
@@ -3685,9 +3838,23 @@
             scheduleRescueSync()
           }
           window.addEventListener('keydown', onBarKey, true)
+          const onScrollIntent = () => {
+            if (pendingScrollRestores.size === 0) return
+            cancelPendingScrollRestores()
+          }
+          document.addEventListener('scroll', onConversationScroll, { capture: true, passive: true })
+          window.addEventListener('wheel', onScrollIntent, { capture: true, passive: true })
+          window.addEventListener('touchstart', onScrollIntent, { capture: true, passive: true })
+          window.addEventListener('pointerdown', onScrollIntent, true)
+          window.addEventListener('keydown', onScrollIntent, true)
           return () => {
             window.removeEventListener('keydown', escapeOnKey, true)
             window.removeEventListener('keydown', onBarKey, true)
+            document.removeEventListener('scroll', onConversationScroll, true)
+            window.removeEventListener('wheel', onScrollIntent, true)
+            window.removeEventListener('touchstart', onScrollIntent, true)
+            window.removeEventListener('pointerdown', onScrollIntent, true)
+            window.removeEventListener('keydown', onScrollIntent, true)
             document.removeEventListener('click', taskbarRowPress, true)
             document.removeEventListener('pointerdown', onTabCloseIntent, true)
             document.removeEventListener('pointerdown', onGroupOutside, true)
@@ -3875,6 +4042,7 @@
           let seen = shape()
           const observer = new MutationObserver((records) => {
             flushWatchers()
+            if (pendingScrollRestores.size > 0) restorePendingScrolls()
             let interesting = false
             for (const record of records) {
               if (record.type !== 'childList') continue
